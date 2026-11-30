@@ -23,27 +23,41 @@ object AA120001B extends UserDetailsData {
 
   override val nino: String = "AA120001B"
   override val expectedNumberOfLSPPenaltyCards: Int = 0
-  override val expectedNumberOfLPPPenaltyCards: Int = 1
+  override val expectedNumberOfLPPPenaltyCards: Int = 2
 
   def penaltyCard0ExpectedContent(card: Element): Unit = {
+    validatePenaltyCardTitle(card, expectedTitle = "Second late payment penalty: £120.00")
+    validateCardTag(card, expectedTag = "Due")
+    val cardRows = getCardsRows(card)
+    cardRows.size() shouldBe 4
+    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateViewCalculationLink(card, 0, isSecondLPP = true)
+    validateAppealLink(card.getElementsByClass("govuk-link").get(1))
+  }
+
+  def penaltyCard1ExpectedContent(card: Element): Unit = {
     validatePenaltyCardTitle(card, expectedTitle = "First late payment penalty: £60.00")
     validateCardTag(card, expectedTag = "Due")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
-    validateSummary(cardRows.get(0), "Pay penalty by", "31 January 2027")
-    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
-    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2027")
-    validateSummary(cardRows.get(3), "Extra amount paid", "Payment not yet received")
-    validateViewCalculationLink(card, 0)
+    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateViewCalculationLink(card, 1)
     validateAppealLink(card.getElementsByClass("govuk-link").get(1))
   }
 
   override val expectedPenaltyCardsContent: Map[Int, Element => Unit] = Map(
-    0 -> penaltyCard0ExpectedContent
+    0 -> penaltyCard0ExpectedContent,
+    1 -> penaltyCard1ExpectedContent
   )
 
   override val expectedOverviewText: String =
-    "Overview Your account has a late payment penalty Check what you owe"
+    "Overview Your account has late payment penalties Check what you owe"
 
-  override val timeMachineDate: String = "15/01/2027"
+  override val timeMachineDate: String = "20/03/2026"
 }

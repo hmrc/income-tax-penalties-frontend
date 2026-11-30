@@ -26,23 +26,37 @@ object AA120001BOverdue extends UserDetailsData {
   override val expectedNumberOfLPPPenaltyCards: Int = AA120001B.expectedNumberOfLPPPenaltyCards
 
   def penaltyCard0ExpectedContent(card: Element): Unit = {
+    validatePenaltyCardTitle(card, expectedTitle = "Second late payment penalty: £120.00")
+    validateCardTag(card, expectedTag = "Overdue")
+    val cardRows = getCardsRows(card)
+    cardRows.size() shouldBe 4
+    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateViewCalculationLink(card, 0, isSecondLPP = true)
+    validateAppealLink(card.getElementsByClass("govuk-link").get(1))
+  }
+
+  def penaltyCard1ExpectedContent(card: Element): Unit = {
     validatePenaltyCardTitle(card, expectedTitle = "First late payment penalty: £60.00")
     validateCardTag(card, expectedTag = "Overdue")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
-    validateSummary(cardRows.get(0), "Pay penalty by", "31 January 2027")
-    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
-    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2027")
-    validateSummary(cardRows.get(3), "Extra amount paid", "Payment not yet received")
-    validateViewCalculationLink(card, 0)
+    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateViewCalculationLink(card, 1)
     validateAppealLink(card.getElementsByClass("govuk-link").get(1))
   }
 
   override val expectedPenaltyCardsContent: Map[Int, Element => Unit] = Map(
-    0 -> penaltyCard0ExpectedContent
+    0 -> penaltyCard0ExpectedContent,
+    1 -> penaltyCard1ExpectedContent
   )
 
   override val expectedOverviewText: String = AA120001B.expectedOverviewText
 
-  override val timeMachineDate: String = "10/05/2027"
+  override val timeMachineDate: String = "10/05/2026"
 }
