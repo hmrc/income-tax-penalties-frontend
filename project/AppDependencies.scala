@@ -13,7 +13,7 @@ object AppDependencies {
   val test: Seq[ModuleID] = Seq(
     "org.jsoup"       %    "jsoup"                  % "1.24.1"          % Test,
     "uk.gov.hmrc"     %%   "bootstrap-test-play-30" % bootstrapVersion  % Test,
-    "org.scalamock"   %%   "scalamock"              % "7.5.5"           % Test,
+    "org.scalamock"   %%   "scalamock"              % "7.6.3"           % Test,
   )
 
   val it: Seq[Nothing] = Seq.empty
