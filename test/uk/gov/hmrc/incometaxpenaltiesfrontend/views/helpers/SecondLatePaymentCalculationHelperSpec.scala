@@ -76,7 +76,7 @@ class SecondLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers w
       val data = withTaxYear2027(sampleSecondLPPCalcData())
       val result = helper.getMissedDeadlineAndDailyIncreaseMsgs(data, fixedTimeMachine)
 
-      result._1 shouldBe "Because you missed this deadline by more than 30 days, you will be charged a second late payment penalty."
+      result._1 shouldBe "Because you missed this deadline by more than 30 days, you’ll be charged a second late payment penalty."
       result._2 shouldBe Some("This penalty will increase daily at an annual rate of 10% of the outstanding tax.")
     }
 
