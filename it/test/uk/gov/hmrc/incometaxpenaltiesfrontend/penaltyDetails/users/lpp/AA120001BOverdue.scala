@@ -30,7 +30,7 @@ object AA120001BOverdue extends UserDetailsData {
     validateCardTag(card, expectedTag = "Overdue")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
-    validateSummary(cardRows.get(0), "Pay penalty by", "21 April 2026")
+    validateSummary(cardRows.get(0), "Pay penalty by", "21 April 2027")
     validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
     validateSummary(cardRows.get(2), "Extra amount due", "31 January 2027")
     validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2027")
@@ -40,7 +40,7 @@ object AA120001BOverdue extends UserDetailsData {
 
   def penaltyCard1ExpectedContent(card: Element): Unit = {
     validatePenaltyCardTitle(card, expectedTitle = "First late payment penalty: £60.00")
-    validateCardTag(card, expectedTag = "Due")
+    validateCardTag(card, expectedTag = "Overdue")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2027")
@@ -58,5 +58,5 @@ object AA120001BOverdue extends UserDetailsData {
 
   override val expectedOverviewText: String = AA120001B.expectedOverviewText
 
-  override val timeMachineDate: String = "10/05/2026"
+  override val timeMachineDate: String = "10/05/2027"
 }
