@@ -61,7 +61,13 @@
     @if(calculationData.isPartiallyPaid) {
         <p class="govuk-heading-m" id="youOwe">@messages("calculation.youOwe") £@calculationData.formattedPenaltyAmountOutstanding</p>
     } else {
-        <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.penalty.amount") £@calculationData.formattedPenaltyAmount</p>
+        @if(calculationData.isEstimate) {
+            <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.estimated.penalty.amount")
+                £@calculationData.formattedPenaltyAmount</p>
+        } else {
+            <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.penalty.amount")
+                £@calculationData.formattedPenaltyAmount</p>
+        }
     }
 
     @if(inBreathingSpace){
@@ -117,7 +123,13 @@
         content = HtmlContent(penaltyAmountDetails)
     ))
 
-    @h2(msg = "calculation.yourPenaltyDetails", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
+
+    @if(calculationData.isEstimate) {
+        @h2(msg = "calculation.yourEstimatedPenaltyDetails", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
+    } else {
+        @h2(msg = "calculation.yourPenaltyDetails", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
+    }
+
     @if(!calculationData.isEstimate && !calculationData.isPenaltyPaid) {
         @if(!calculationData.isPenaltyOverdue) {
             @p(messages("calculation.penaltyDueDate.due.p", dateToString(calculationData.payPenaltyBy)), elmId = Some("penaltyDetailsExtraText"))
