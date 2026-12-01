@@ -76,7 +76,7 @@ class FirstLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers wi
   "FirstLatePaymentCalculationHelper.getMissedDeadlineMsg" should {
     "return estimate message when no HR charge exists and tax is unpaid" in {
       val data = withTaxYear2027(sampleFirstLPPCalcData().copy(llpHRCharge = None, incomeTaxIsPaid = false))
-      helper.getMissedDeadlineMsg(data) shouldBe "Because you missed this deadline, you will be charged a late payment penalty."
+      helper.getMissedDeadlineMsg(data) shouldBe "Because you missed this deadline, you’ll be charged a late payment penalty."
     }
 
     "return paid message when paid" in {
