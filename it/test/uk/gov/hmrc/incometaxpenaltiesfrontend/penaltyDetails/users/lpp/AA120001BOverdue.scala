@@ -30,23 +30,23 @@ object AA120001BOverdue extends UserDetailsData {
     validateCardTag(card, expectedTag = "Overdue")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
-    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
-    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
-    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
-    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateSummary(cardRows.get(0), "Pay penalty by", "21 April 2026")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2027")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2027")
     validateViewCalculationLink(card, 0, isSecondLPP = true)
     validateAppealLink(card.getElementsByClass("govuk-link").get(1))
   }
 
   def penaltyCard1ExpectedContent(card: Element): Unit = {
     validatePenaltyCardTitle(card, expectedTitle = "First late payment penalty: £60.00")
-    validateCardTag(card, expectedTag = "Overdue")
+    validateCardTag(card, expectedTag = "Due")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
-    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2026")
-    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2024 to 2025 tax year")
-    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2026")
-    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2026")
+    validateSummary(cardRows.get(0), "Pay penalty by", "18 April 2027")
+    validateSummary(cardRows.get(1), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
+    validateSummary(cardRows.get(2), "Extra amount due", "31 January 2027")
+    validateSummary(cardRows.get(3), "Extra amount paid", "17 March 2027")
     validateViewCalculationLink(card, 1)
     validateAppealLink(card.getElementsByClass("govuk-link").get(1))
   }

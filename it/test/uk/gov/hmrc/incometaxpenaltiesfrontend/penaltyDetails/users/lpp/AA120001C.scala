@@ -30,8 +30,8 @@ object AA120001C extends UserDetailsData {
     validateCardTag(card, expectedTag = "Estimate")
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 3
-    validateSummary(cardRows.get(0), "Overdue charge", "Amended Income Tax for 2026 to 2027 tax year")
-    validateSummary(cardRows.get(1), "Extra amount due", "31 January 2028")
+    validateSummary(cardRows.get(0), "Overdue charge", "Amended Income Tax for 2025 to 2026 tax year")
+    validateSummary(cardRows.get(1), "Extra amount due", "31 January 2027")
     validateSummary(cardRows.get(2), "Extra amount paid", "Payment not yet received")
     validateViewCalculationLink(card, 0, isSecondLPP = true)
   }
