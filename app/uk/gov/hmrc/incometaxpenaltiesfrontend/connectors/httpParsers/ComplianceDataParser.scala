@@ -46,7 +46,7 @@ object ComplianceDataParser extends Logging {
       response.status match {
         case OK =>
           logger.debug(s"[ComplianceDataReads][read]: Successful call to retrieve Compliance Data")
-          response.json.validate[ComplianceData](ComplianceData.format) match {
+          response.json.validate[ComplianceData](using ComplianceData.format) match {
             case JsSuccess(compliancePayload, _) =>
               Right(compliancePayload)
 

@@ -37,13 +37,13 @@ class PenaltyDataActionSpec extends AnyWordSpec with should.Matchers with GuiceO
   lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
   lazy val errorHandler: ErrorHandler = app.injector.instanceOf[ErrorHandler]
 
-  def blockWithAssertion(requestTestCase: AuthenticatedUserWithPenaltyData[_] => Assertion
-                        ): AuthenticatedUserWithPenaltyData[_] => Future[Result] = testRequest => {
+  def blockWithAssertion(requestTestCase: AuthenticatedUserWithPenaltyData[?] => Assertion
+                        ): AuthenticatedUserWithPenaltyData[?] => Future[Result] = testRequest => {
     requestTestCase(testRequest)
     Future.successful(Results.Ok("ALL GOOD"))
   }
 
-  val block: AuthenticatedUserWithPenaltyData[_] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
+  val block: AuthenticatedUserWithPenaltyData[?] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
 
   val testAction = new PenaltyDataAction(
     penaltiesService = mockPenaltiesService,
@@ -51,7 +51,7 @@ class PenaltyDataActionSpec extends AnyWordSpec with should.Matchers with GuiceO
     mcc = stubMessagesControllerComponents()
   )
 
-  lazy val authorisedAndEnrolledIndividualRequest: AuthorisedAndEnrolledIndividual[_] = AuthorisedAndEnrolledIndividual("mtditid", "AA123456A", None, None)(FakeRequest())
+  lazy val authorisedAndEnrolledIndividualRequest: AuthorisedAndEnrolledIndividual[?] = AuthorisedAndEnrolledIndividual("mtditid", "AA123456A", None, None)(FakeRequest())
 
   ".refine()" when {
     "the user has penalty details" should {

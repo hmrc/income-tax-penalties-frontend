@@ -26,7 +26,7 @@ import scala.concurrent.Future
 
 class PenaltiesService @Inject()(connector: PenaltiesConnector) {
 
-  def getPenaltyDataForUser()(implicit user: CurrentUserRequest[_], hc: HeaderCarrier): Future[GetPenaltyDetailsResponse] =
+  def getPenaltyDataForUser()(implicit user: CurrentUserRequest[?], hc: HeaderCarrier): Future[GetPenaltyDetailsResponse] =
     connector.getPenaltyDetails(user.nino, user.arn)
 
 }

@@ -48,7 +48,7 @@
         penaltiesOverviewViewModel: PenaltiesOverviewViewModel,
         isAgent: Boolean,
         actionsToRemoveLinkDate: Option[LocalDate]
-)(implicit request: Request[_], messages: Messages, appConfig: AppConfig)
+)(implicit request: Request[?], messages: Messages, appConfig: AppConfig)
 
 @lspMainTab = {
     @h3(msg = "index.lsp.tab.h2", elmId = "lspHeading", classes=Some("govuk-heading-m"))

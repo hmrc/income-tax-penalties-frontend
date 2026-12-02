@@ -129,7 +129,7 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
   }
   "calculateComplianceWindow" should {
     s"return None when the PoC achievement date in session has year 9999" in new Setup {
-      implicit val request: FakeRequest[_] = FakeRequest().withSession(
+      implicit val request: FakeRequest[?] = FakeRequest().withSession(
         IncomeTaxSessionKeys.pocAchievementDate -> LocalDate.of(9999,1,1).toString
       )
       service.calculateComplianceWindow() shouldBe None

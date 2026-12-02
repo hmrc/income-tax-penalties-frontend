@@ -67,7 +67,7 @@ class PenaltyCalculationController @Inject()(override val controllerComponents: 
         penaltyDetailsForId match {
           case Some(lppDetails) => {
             val auditEvent = new UserCalculationInfoAuditModel(lppDetails)
-            auditService.audit(auditEvent)(implicitly)
+            auditService.audit(auditEvent)(using implicitly)
             if (isLPP2) {
               Ok(lpp2CalculationView(new SecondLatePaymentPenaltyCalculationData(lppDetails), isAgent, timeMachine, isInBreathingSpace, currentUserRequest.penaltyDetails.breathingSpace))
             } else {

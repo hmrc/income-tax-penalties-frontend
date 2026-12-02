@@ -77,7 +77,7 @@ class IndexController @Inject()(override val controllerComponents: MessagesContr
     )
   }
 
-  private[controllers] def updateSessionCookie(penaltyData: PenaltyDetails)(result: => Result)(implicit req: Request[_]): Result = {
+  private[controllers] def updateSessionCookie(penaltyData: PenaltyDetails)(result: => Result)(implicit req: Request[?]): Result = {
 
     val optPOCAchievementDate: Option[String] = penaltyData.lateSubmissionPenalty.flatMap(_.summary.pocAchievementDate.map(_.toString))
     val optRegimeThreshold = penaltyData.lateSubmissionPenalty.map(_.summary.regimeThreshold.toString)
@@ -91,7 +91,7 @@ class IndexController @Inject()(override val controllerComponents: MessagesContr
         Seq(
           optPOCAchievementDate.map(IncomeTaxSessionKeys.pocAchievementDate -> _),
           optRegimeThreshold.map(IncomeTaxSessionKeys.regimeThreshold -> _)
-        ).flatten:_*
+        ).flatten*
       )
   }
 

@@ -66,7 +66,7 @@ object GetPenaltyDetailsParser extends Logging {
           }
 
         case OK =>
-          response.json.validate[PenaltyDetails](IFToHIPPenaltyDetailsConverter.penaltyDetailsReads) match {
+          response.json.validate[PenaltyDetails](using IFToHIPPenaltyDetailsConverter.penaltyDetailsReads) match {
           case JsSuccess(model, _) =>
             logger.info("[GetPenaltyDetailsResponseReads][read]: Successful call to retrieve penalties details.")
             Right(model)

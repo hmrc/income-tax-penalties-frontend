@@ -42,8 +42,8 @@ class NavBarRetrievalAction @Inject()(val messageCountConnector: MessageCountCon
 
     request match {
       case _req: AuthorisedAndEnrolledIndividual[A] => request.session.get(IncomeTaxSessionKeys.origin) match {
-        case Some("PTA") => handlePtaNavBar()(_req, implicitly)
-        case Some("BTA") => handleBtaNavBar()(_req)
+        case Some("PTA") => handlePtaNavBar()(using _req, implicitly)
+        case Some("BTA") => handleBtaNavBar()(using _req)
         case _ =>
           logger.info("[NavBarRetrievalAction][refine] No origin found in session, not constructing a Nav Bar as can't determine PTA or BTA")
           Future.successful(Right(request))

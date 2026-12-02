@@ -29,7 +29,7 @@
         p: P
 )
 
-@(isAgent: Boolean, timelineEvents: Seq[TimelineEvent], pocAchievementDate: LocalDate, isMandated: Boolean)(implicit request: Request[_], messages: Messages, appConfig: AppConfig)
+@(isAgent: Boolean, timelineEvents: Seq[TimelineEvent], pocAchievementDate: LocalDate, isMandated: Boolean)(implicit request: Request[?], messages: Messages, appConfig: AppConfig)
 
 
 @periodOfCompliance = {@if(isMandated){12} else {24}}

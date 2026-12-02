@@ -541,7 +541,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                 threshold = 1,
                 activePoints = 1,
                 isBreathingSpace = false
-              )(messages)
+              )(using messages)
 
               cards.head.status shouldBe Tag(Text(messages("status.overdue")), "govuk-tag--red")
             }
@@ -567,7 +567,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                 threshold = 1,
                 activePoints = 1,
                 isBreathingSpace = false
-              )(messages)
+              )(using messages)
 
               cards.head.status shouldBe Tag(Text(messages("status.due")), "govuk-tag--yellow")
             }

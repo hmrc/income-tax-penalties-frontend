@@ -63,7 +63,7 @@ object PenaltyDetails {
         .readNullable[LatePaymentPenalty] and
       (JsPath \ "breathingSpace")
         .readNullable[Seq[BreathingSpace]]
-    )(PenaltyDetails.apply _)
+    )(PenaltyDetails.apply)
 
   implicit val writes: Writes[PenaltyDetails] = Writes { pd =>
     Json.obj(

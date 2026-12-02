@@ -78,7 +78,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
     reset(mockComplianceService, mockTimelineBuilder, mockAuditService, mockErrorHandler)
   }
 
-  private def stubAsMTDUser(isAgent: Boolean, currentUserRequest: CurrentUserRequest[_]): Unit = {
+  private def stubAsMTDUser(isAgent: Boolean, currentUserRequest: CurrentUserRequest[?]): Unit = {
     when(mockAuthActions.asMTDUser(meq(isAgent))).thenReturn(
       new ActionBuilder[CurrentUserRequest, AnyContent] {
         override def parser: BodyParser[AnyContent] = mcc.parsers.defaultBodyParser
