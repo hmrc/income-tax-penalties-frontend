@@ -36,36 +36,36 @@ class UnauthorisedErrorControllerSpec extends AnyWordSpec with Matchers with Moc
   val mockView: UnauthorisedError = mock[UnauthorisedError]
   val cc: MessagesControllerComponents = stubMessagesControllerComponents()
 
-  def controller: UnauthorisedErrorController = new UnauthorisedErrorController(mockView, cc)(appConfig)
+  def controller: UnauthorisedErrorController = new UnauthorisedErrorController(mockView, cc)(using appConfig)
 
   override def beforeEach(): Unit = {
     super.beforeEach()
     reset(mockView)
-    when(mockView.apply(any())(any(), any(), any()))
+    when(mockView.apply(any())(using any(), any(), any()))
       .thenReturn(Html("unauthorised-error"))
   }
 
   "UnauthorisedErrorController" should {
     "return 200 OK with an HTML body for an individual" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) shouldBe OK
-      contentType(result) shouldBe Some("text/html")
-      contentAsString(result) shouldBe "unauthorised-error"
+      status(result) `shouldBe` OK
+      contentType(result) `shouldBe` Some("text/html")
+      contentAsString(result) `shouldBe` "unauthorised-error"
     }
     "render the view when isAgent is false for an individual" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) shouldBe OK
-      verify(mockView, times(1)).apply(meq(false))(any(), any(), any())
+      status(result) `shouldBe` OK
+      verify(mockView, times(1)).apply(meq(false))(using any(), any(), any())
     }
     "render the view when isAgent is true for an agent" in {
       val result = controller.onPageLoad(isAgent = true)(FakeRequest())
-      status(result) shouldBe OK
-      verify(mockView, times(1)).apply(meq(true))(any(), any(), any())
+      status(result) `shouldBe` OK
+      verify(mockView, times(1)).apply(meq(true))(using any(), any(), any())
     }
     "be reachable without authentication" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) shouldBe OK
-      redirectLocation(result) shouldBe None
+      status(result) `shouldBe` OK
+      redirectLocation(result) `shouldBe` None
     }
 
   }

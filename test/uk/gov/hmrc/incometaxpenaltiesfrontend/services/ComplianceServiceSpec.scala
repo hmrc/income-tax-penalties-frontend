@@ -49,7 +49,7 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
   "getDESComplianceData" should {
     s"return a successful response and pass the result back to the controller" in new Setup {
 
-      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(_: HeaderCarrier))
+      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(using _: HeaderCarrier))
         .expects(*, LocalDate.of(2020, 1, 1), LocalDate.of(2022, 1, 1), *)
         .returning(Future.successful(Right(sampleCompliancePayload)))
 
@@ -57,25 +57,25 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
         nino = nino,
         startDate = LocalDate.of(2020, 1, 1),
         endDate = LocalDate.of(2022, 1, 1)
-      )(HeaderCarrier()))
+      )(using HeaderCarrier()))
 
       result.isDefined shouldBe true
       result.get shouldBe sampleCompliancePayload
     }
     s"return None when the connector call a Left" in new Setup {
-      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(_: HeaderCarrier))
+      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(using _: HeaderCarrier))
         .expects(*, LocalDate.of(2020, 1, 1), LocalDate.of(2022, 1, 1), *)
         .returning(Future.successful(Left(ComplianceDataUnexpectedFailure(INTERNAL_SERVER_ERROR))))
       val result: Option[ComplianceData] = await(service.getDESComplianceData(  nino = nino,
         startDate = LocalDate.of(2020, 1, 1),
         endDate = LocalDate.of(2022, 1, 1)
-      )(HeaderCarrier()))
+      )(using HeaderCarrier()))
       result shouldBe None
         
     }
 
     s"return an exception and pass the result back to the controller" in new Setup {
-      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(_: HeaderCarrier))
+      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(using _: HeaderCarrier))
         .expects(*, *, *, *)
         .returning(Future.failed(UpstreamErrorResponse.apply("Upstream error", INTERNAL_SERVER_ERROR)))
 
@@ -83,13 +83,13 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
         nino = nino,
         startDate = LocalDate.of(2020, 1, 1),
         endDate = LocalDate.of(2022, 1, 1)
-      )(HeaderCarrier())))
+      )(using HeaderCarrier())))
 
       result.getMessage shouldBe "Upstream error"
     }
 
     "not log the user's NINO or any obligation identification reference (PII) on success" in new Setup {
-      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(_: HeaderCarrier))
+      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(using _: HeaderCarrier))
         .expects(*, LocalDate.of(2020, 1, 1), LocalDate.of(2022, 1, 1), *)
         .returning(Future.successful(Right(sampleCompliancePayload)))
 
@@ -99,7 +99,7 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
             nino = nino,
             startDate = LocalDate.of(2020, 1, 1),
             endDate = LocalDate.of(2022, 1, 1)
-          )(HeaderCarrier()))
+          )(using HeaderCarrier()))
 
           logs.exists(_.getLevel.toString == "INFO") shouldBe true
           logs.exists(_.getMessage.contains(nino)) shouldBe false
@@ -109,7 +109,7 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
     }
 
     "not log any obligation data (PII) on failure" in new Setup {
-      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(_: HeaderCarrier))
+      (mockPenaltiesConnector.getComplianceData(_: String, _: LocalDate, _: LocalDate)(using _: HeaderCarrier))
         .expects(*, LocalDate.of(2020, 1, 1), LocalDate.of(2022, 1, 1), *)
         .returning(Future.successful(Left(ComplianceDataUnexpectedFailure(INTERNAL_SERVER_ERROR))))
 
@@ -119,7 +119,7 @@ class ComplianceServiceSpec extends AnyWordSpec with Matchers with ComplianceDat
             nino = nino,
             startDate = LocalDate.of(2020, 1, 1),
             endDate = LocalDate.of(2022, 1, 1)
-          )(HeaderCarrier()))
+          )(using HeaderCarrier()))
 
           logs.exists(_.getLevel.toString == "ERROR") shouldBe true
           logs.exists(_.getMessage.contains(nino)) shouldBe false

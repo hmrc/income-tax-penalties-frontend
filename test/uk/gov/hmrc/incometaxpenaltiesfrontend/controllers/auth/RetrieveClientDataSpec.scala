@@ -54,7 +54,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
     appConfig = appConfig
   )
 
-  lazy val authorisedUserRequest: AuthorisedUserRequest[?] = AuthorisedUserRequest(AffinityGroup.Agent, Some("1"))(FakeRequest())
+  lazy val authorisedUserRequest: AuthorisedUserRequest[?] = AuthorisedUserRequest(AffinityGroup.Agent, Some("1"))(using FakeRequest())
 
   ".refine()" when {
     "the agent has client session data" should {
@@ -67,7 +67,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
             res.arn shouldBe Some("1")
           }
         ))
-        status(result) shouldBe OK
+        status(result) `shouldBe` OK
         contentAsString(result) shouldBe "ALL GOOD"
       }
     }
@@ -76,7 +76,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
       "redirect to V&C enter client utr" in {
         mockIncomeTaxSessionDataNotFound()
         val result = testAction.invokeBlock(authorisedUserRequest, block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result).get should include("view/agents/client-utr")
       }
     }

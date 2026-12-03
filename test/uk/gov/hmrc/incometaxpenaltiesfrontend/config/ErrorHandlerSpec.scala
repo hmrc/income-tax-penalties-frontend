@@ -39,14 +39,14 @@ class ErrorHandlerSpec extends AnyWordSpec
 
   "standardErrorTemplate" should {
     "render HTML" in {
-      val html = handler.standardErrorTemplate("title", "heading", "message")(fakeRequest).futureValue
+      val html = handler.standardErrorTemplate("title", "heading", "message")(using fakeRequest).futureValue
       html.contentType shouldBe "text/html"
     }
   }
 
   "agentServiceError" should {
     "render the correct HTML" in {
-      val html = handler.agentServiceError()(fakeRequest).futureValue
+      val html = handler.agentServiceError()(using fakeRequest).futureValue
       html.contentType shouldBe "text/html"
       html.body should include("Your organisation has not given you access to this client")
     }

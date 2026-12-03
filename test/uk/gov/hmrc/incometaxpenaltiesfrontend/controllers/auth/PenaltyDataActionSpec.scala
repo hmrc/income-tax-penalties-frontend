@@ -51,7 +51,7 @@ class PenaltyDataActionSpec extends AnyWordSpec with should.Matchers with GuiceO
     mcc = stubMessagesControllerComponents()
   )
 
-  lazy val authorisedAndEnrolledIndividualRequest: AuthorisedAndEnrolledIndividual[?] = AuthorisedAndEnrolledIndividual("mtditid", "AA123456A", None, None)(FakeRequest())
+  lazy val authorisedAndEnrolledIndividualRequest: AuthorisedAndEnrolledIndividual[?] = AuthorisedAndEnrolledIndividual("mtditid", "AA123456A", None, None)(using FakeRequest())
 
   ".refine()" when {
     "the user has penalty details" should {
@@ -62,7 +62,7 @@ class PenaltyDataActionSpec extends AnyWordSpec with should.Matchers with GuiceO
             res.penaltyDetails shouldBe samplePenaltyDetailsModel
           }
         ))
-        status(result) shouldBe OK
+        status(result) `shouldBe` OK
         contentAsString(result) shouldBe "ALL GOOD"
       }
     }

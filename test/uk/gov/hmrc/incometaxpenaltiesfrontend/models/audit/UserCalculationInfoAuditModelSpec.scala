@@ -31,7 +31,7 @@ class UserCalculationInfoAuditModelSpec extends AnyWordSpec with Matchers with I
     "user is an Agent" should {
       val arn = "ARN123456"
 
-      implicit val user: CurrentUserRequest[?] = AuthorisedAndEnrolledAgent(sessionData, Some(arn))(FakeRequest())
+      implicit val user: CurrentUserRequest[?] = AuthorisedAndEnrolledAgent(sessionData, Some(arn))(using FakeRequest())
 
       val model = UserCalculationInfoAuditModel(
         penaltyNumber = Some("123456"),
@@ -60,7 +60,7 @@ class UserCalculationInfoAuditModelSpec extends AnyWordSpec with Matchers with I
 
       val mtditid = "XA123456"
 
-      implicit val user: CurrentUserRequest[?] = AuthorisedAndEnrolledIndividual(mtditid, "AA123456A", None, None)(FakeRequest())
+      implicit val user: CurrentUserRequest[?] = AuthorisedAndEnrolledIndividual(mtditid, "AA123456A", None, None)(using FakeRequest())
 
       val model = UserCalculationInfoAuditModel(
         penaltyNumber = Some("123456"),

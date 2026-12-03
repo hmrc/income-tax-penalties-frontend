@@ -41,13 +41,13 @@ class AppealsControllerSpec extends AnyWordSpec with should.Matchers with GuiceO
   lazy val errorHandler: ErrorHandler = app.injector.instanceOf[ErrorHandler]
   lazy val dateFormatter: DateFormatter = DateFormatter
   val mcc: MessagesControllerComponents = stubMessagesControllerComponents()
-  lazy val currentUserRequest: CurrentUserRequest[?] = AuthorisedAndEnrolledIndividual(mtdItId = "testMtdItId", nino = "testNino", navBar = None)(FakeRequest())
-  lazy val currentUserRequestAgent: CurrentUserRequest[?] = AuthorisedAndEnrolledAgent(sessionData = SessionData(mtditid = "testMtdItId", nino = "testNino", utr = "testUtr"), arn = Some("1"))(FakeRequest())
+  lazy val currentUserRequest: CurrentUserRequest[?] = AuthorisedAndEnrolledIndividual(mtdItId = "testMtdItId", nino = "testNino", navBar = None)(using FakeRequest())
+  lazy val currentUserRequestAgent: CurrentUserRequest[?] = AuthorisedAndEnrolledAgent(sessionData = SessionData(mtditid = "testMtdItId", nino = "testNino", utr = "testUtr"), arn = Some("1"))(using FakeRequest())
 
   val testAction = new AppealsController(
     authActions = mockAuthActions,
     controllerComponents = mcc
-  )(appConfig)
+  )(using appConfig)
 
   def stubAsMTDUser(isAgent: Boolean, request: CurrentUserRequest[?]): Unit = {
     when(mockAuthActions.asMTDUser(meq(isAgent))).thenReturn(
@@ -76,8 +76,8 @@ class AppealsControllerSpec extends AnyWordSpec with should.Matchers with GuiceO
         isLPP2 = true,
         is2ndStageAppeal = false
       )(FakeRequest())
-      status(result) shouldBe SEE_OTHER
-      redirectLocation(result) shouldBe Some(s"${appConfig.incomeTaxPenaltiesAppealsBaseUrl}/initialise-appeal?penaltyId=1234&isAgent=false&isLPP=true&isAdditional=true&is2ndStageAppeal=false")
+      status(result) `shouldBe` SEE_OTHER
+      redirectLocation(result) `shouldBe` Some(s"${appConfig.incomeTaxPenaltiesAppealsBaseUrl}/initialise-appeal?penaltyId=1234&isAgent=false&isLPP=true&isAdditional=true&is2ndStageAppeal=false")
     }
   }
 }

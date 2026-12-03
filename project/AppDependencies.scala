@@ -14,6 +14,7 @@ object AppDependencies {
     "org.jsoup"       %    "jsoup"                  % "1.24.1"          % Test,
     "uk.gov.hmrc"     %%   "bootstrap-test-play-30" % bootstrapVersion  % Test,
     "org.scalamock"   %%   "scalamock"              % "7.6.3"           % Test,
+    "org.scalamock"   %% "scalamock-scalatest"      % "7.6.3"           % Test
   )
 
   val it: Seq[Nothing] = Seq.empty

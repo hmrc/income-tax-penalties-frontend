@@ -65,7 +65,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
               res.arn shouldBe Some("1234567")
             }
           ))
-          status(result) shouldBe OK
+          status(result) `shouldBe` OK
           contentAsString(result) shouldBe "ALL GOOD"
         }
       }
@@ -83,7 +83,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
           mockAuthenticatedAgentNoAssigment()
           val result = testAction.invokeBlock(FakeRequest(), block)
           status(result) shouldBe UNAUTHORIZED
-          contentType(result) shouldBe Some("text/html")
+          contentType(result) `shouldBe` Some("text/html")
         }
       }
     }
@@ -92,7 +92,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
       "redirect to landing page" in {
         mockAuthenticatedAgent(af = AffinityGroup.Individual)
         val result = testAction.invokeBlock(FakeRequest(), block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result) shouldBe Some("/view-penalty/self-assessment")
       }
     }
@@ -101,7 +101,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
       "redirect to landing page" in {
         mockAuthenticatedAgent(af = AffinityGroup.Organisation)
         val result = testAction.invokeBlock(FakeRequest(), block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result) shouldBe Some("/view-penalty/self-assessment")
       }
     }
@@ -111,7 +111,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
         mockAuthenticatedWithNoAffinityGroup()
 
         val result = testAction.invokeBlock(FakeRequest(), block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result) shouldBe Some("http://localhost:9949/auth-login-stub/gg-sign-in")
       }
     }
@@ -121,7 +121,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
         mockAuthenticatedNoActiveSession()
 
         val result = testAction.invokeBlock(FakeRequest(), block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result) shouldBe Some("http://localhost:9949/auth-login-stub/gg-sign-in")
       }
     }
@@ -142,7 +142,7 @@ class AuthoriseAndRetrieveAgentSpec extends AnyWordSpec with should.Matchers wit
         mockAuthenticatedFailure()
 
         val result = testAction.invokeBlock(FakeRequest(), block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result) shouldBe Some("http://localhost:9949/auth-login-stub/gg-sign-in")
       }
     }

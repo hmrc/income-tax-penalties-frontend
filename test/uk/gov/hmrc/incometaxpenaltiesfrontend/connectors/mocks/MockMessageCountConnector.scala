@@ -29,7 +29,7 @@ trait MockMessageCountConnector extends MockFactory { this: TestSuite =>
   val mockMessageCountConnector: MessageCountConnector = mock[MessageCountConnector]
 
   def mockGetMessageCount()(response: Future[GetMessageCountResponse]): Unit =
-    (mockMessageCountConnector.getMessageCount()(_: HeaderCarrier, _: ExecutionContext))
+    (mockMessageCountConnector.getMessageCount()(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *)
       .returning(response)
 

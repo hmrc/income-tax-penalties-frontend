@@ -38,7 +38,7 @@ class IndexControllerLPPOnlyISpec extends LPPControllerHelper with FeatureSwitch
   }
 
   setFeatureDate(None)
-  val currentDate: LocalDate = getFeatureDate(appConfig)
+  val currentDate: LocalDate = getFeatureDate(using appConfig)
 
   lppUsers.foreach { case (nino, userdetails) =>
 

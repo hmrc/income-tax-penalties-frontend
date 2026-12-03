@@ -31,21 +31,21 @@ trait PenaltiesMocks extends MockFactory with PenaltiesDetailsTestData { this: T
   lazy val mockPenaltiesService: PenaltiesService = mock[PenaltiesService]
 
   def mockGetPenaltyDataForUser(): Unit =
-    (mockPenaltiesService.getPenaltyDataForUser()(_: CurrentUserRequest[?], _:HeaderCarrier))
+    (mockPenaltiesService.getPenaltyDataForUser()(using _: CurrentUserRequest[?], _:HeaderCarrier))
       .expects(*, *)
       .returning(
       Future.successful(Right(samplePenaltyDetailsModel))
     )
 
   def mockIncomeTaxSessionDataBadRequest(): Unit =
-    (mockPenaltiesService.getPenaltyDataForUser()(_: CurrentUserRequest[?], _:HeaderCarrier))
+    (mockPenaltiesService.getPenaltyDataForUser()(using _: CurrentUserRequest[?], _:HeaderCarrier))
       .expects(*,*)
       .returning(
         Future.successful(Left(GetPenaltyDetailsBadRequest))
       )
 
   def mockGetPenaltyDataInternalErrorRequest(): Unit =
-    (mockPenaltiesService.getPenaltyDataForUser()(_: CurrentUserRequest[?], _:HeaderCarrier))
+    (mockPenaltiesService.getPenaltyDataForUser()(using _: CurrentUserRequest[?], _:HeaderCarrier))
       .expects(*, *)
       .returning(
         Future.successful(Left(GetPenaltyDetailsUnexpectedFailure(500)))

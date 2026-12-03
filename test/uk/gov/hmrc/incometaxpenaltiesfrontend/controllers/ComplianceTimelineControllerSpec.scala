@@ -71,7 +71,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
     complianceService = mockComplianceService,
     auditService = mockAuditService,
     errorHandler = mockErrorHandler,
-  )(appConfig, ec)
+  )(using appConfig, ec)
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -93,9 +93,9 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
 
   private def stubCurrentUserRequest(request: FakeRequest[AnyContentAsEmpty.type], isAgent: Boolean): CurrentUserRequest[AnyContentAsEmpty.type] =
     if (isAgent) {
-      AuthorisedAndEnrolledAgent[AnyContentAsEmpty.type](SessionData(mtditid = "testMtdItId", nino = testNino, utr = "testUtr"), Some("arn"))(request)
+      AuthorisedAndEnrolledAgent[AnyContentAsEmpty.type](SessionData(mtditid = "testMtdItId", nino = testNino, utr = "testUtr"), Some("arn"))(using request)
     } else {
-      AuthorisedAndEnrolledIndividual[AnyContentAsEmpty.type](mtdItId = "testMtdItId", nino = testNino, navBar = None)(request)
+      AuthorisedAndEnrolledIndividual[AnyContentAsEmpty.type](mtdItId = "testMtdItId", nino = testNino, navBar = None)(using request)
     }
 
   "complianceTimeLinePage" when {
@@ -117,16 +117,16 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           )
           val optComplianceData = Some(mockComplianceDataWith(obligationDetails))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(any(), any(), any())(any()))
+          when(mockComplianceService.getDESComplianceData(any(), any(), any())(using any()))
             .thenReturn(Future.successful(optComplianceData))
-          when(mockTimelineBuilder.buildTimeline(meq(optComplianceData))(any()))
+          when(mockTimelineBuilder.buildTimeline(meq(optComplianceData))(using any()))
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) shouldBe OK
-          verify(mockAuditService, times(1)).audit(any())(any[HeaderCarrier]())
+          status(result) `shouldBe` OK
+          verify(mockAuditService, times(1)).audit(any())(using any[HeaderCarrier]())
         }
 
         "DES compliance data is empty and the user is not mandated" in {
@@ -134,15 +134,15 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest().withSession("mandation_status" -> "off")
           stubAsMTDUser(isAgent = false, stubCurrentUserRequest(request, isAgent = false))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(any()))
+          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(using any()))
             .thenReturn(Future.successful(None))
-          when(mockTimelineBuilder.buildTimeline(meq(None))(any()))
+          when(mockTimelineBuilder.buildTimeline(meq(None))(using any()))
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) shouldBe OK
+          status(result) `shouldBe` OK
         }
 
         "the mandation status session key is absent (defaults to not mandated)" in {
@@ -150,14 +150,14 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
           stubAsMTDUser(isAgent = false, stubCurrentUserRequest(request, isAgent = false))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(any()))
+          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(using any()))
             .thenReturn(Future.successful(None))
-          when(mockTimelineBuilder.buildTimeline(any())(any()))
+          when(mockTimelineBuilder.buildTimeline(any())(using any()))
             .thenReturn(Seq.empty)
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) shouldBe OK
+          status(result) `shouldBe` OK
         }
 
         "audit an empty obligations sequence when no compliance data is returned" in {
@@ -165,27 +165,27 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
           stubAsMTDUser(isAgent = false, stubCurrentUserRequest(request, isAgent = false))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(any()))
+          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(using any()))
             .thenReturn(Future.successful(None))
-          when(mockTimelineBuilder.buildTimeline(any())(any()))
+          when(mockTimelineBuilder.buildTimeline(any())(using any()))
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) shouldBe OK
+          status(result) `shouldBe` OK
           verify(mockAuditService).audit(org.mockito.ArgumentMatchers.argThat[UserComplianceInfoAuditModel] { model =>
             model.complianceData.isEmpty
-          })(any[HeaderCarrier]())
+          })(using any[HeaderCarrier]())
         }
         "propagate a failed future if getDESComplianceData fails" in {
 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
           stubAsMTDUser(isAgent = false, stubCurrentUserRequest(request, isAgent = false))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(any()))
+          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(using any()))
             .thenReturn(Future.failed(new RuntimeException("DES call failed")))
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
           intercept[RuntimeException] {
@@ -201,14 +201,14 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
           stubAsMTDUser(isAgent = false, stubCurrentUserRequest(request, isAgent = false))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(None)
-          when(mockErrorHandler.showInternalServerError()(any()))
+          when(mockErrorHandler.showInternalServerError()(using any()))
             .thenReturn(Future.successful(InternalServerErrorResult("ISE")))
           val results: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
           status(results) shouldBe INTERNAL_SERVER_ERROR
-          verify(mockErrorHandler, times(1)).showInternalServerError()(any())
-          verify(mockComplianceService, times(1)).calculateComplianceWindow()(any())
+          verify(mockErrorHandler, times(1)).showInternalServerError()(using any())
+          verify(mockComplianceService, times(1)).calculateComplianceWindow()(using any())
           verifyNoInteractions(mockAuditService)
         }
       }
@@ -218,14 +218,14 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           implicit val request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
           stubAsMTDUser(isAgent = true, stubCurrentUserRequest(request, isAgent = true))
 
-          when(mockComplianceService.calculateComplianceWindow()(any()))
+          when(mockComplianceService.calculateComplianceWindow()(using any()))
             .thenReturn(Some((fromDate, toDate)))
-          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(any()))
+          when(mockComplianceService.getDESComplianceData(meq(testNino), meq(fromDate), meq(toDate))(using any()))
             .thenReturn(Future.successful(None))
-          when(mockTimelineBuilder.buildTimeline(any())(any()))
+          when(mockTimelineBuilder.buildTimeline(any())(using any()))
             .thenReturn(Seq.empty)
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = true)(request)
-          status(result) shouldBe OK
+          status(result) `shouldBe` OK
         }
       }
     }

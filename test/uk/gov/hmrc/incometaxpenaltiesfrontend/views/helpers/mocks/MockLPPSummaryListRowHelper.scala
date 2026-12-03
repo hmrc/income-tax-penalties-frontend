@@ -40,27 +40,27 @@ trait MockLPPSummaryListRowHelper extends MockFactory {
   lazy val mockLPPSummaryListRowHelper: LPPSummaryListRowHelper = mock[LPPSummaryListRowHelper]
 
   def mockAddedOnRow(penalty: LPPDetails)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLPPSummaryListRowHelper.addedOnRow(_:LPPDetails)(_:Messages))
+    (mockLPPSummaryListRowHelper.addedOnRow(_:LPPDetails)(using _:Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockIncomeTaxPeriodRow(penalty: LPPDetails)(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLPPSummaryListRowHelper.incomeTaxPeriodRow(_:LPPDetails)(_:Messages))
+    (mockLPPSummaryListRowHelper.incomeTaxPeriodRow(_:LPPDetails)(using _:Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockIncomeTaxDueRow(penalty: LPPDetails)(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLPPSummaryListRowHelper.incomeTaxDueRow(_:LPPDetails)(_:Messages))
+    (mockLPPSummaryListRowHelper.incomeTaxDueRow(_:LPPDetails)(using _:Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockIncomeTaxPaymentDateRow(penalty: LPPDetails)(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLPPSummaryListRowHelper.incomeTaxPaymentDateRow(_:LPPDetails, _:Boolean)(_:Messages))
+    (mockLPPSummaryListRowHelper.incomeTaxPaymentDateRow(_:LPPDetails, _:Boolean)(using _:Messages))
       .expects(penalty, *, *)
       .returning(value)
 
   def mockBreathingSpaceStatusRow()(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLPPSummaryListRowHelper.breathingSpaceStatusRow()(_:Messages))
+    (mockLPPSummaryListRowHelper.breathingSpaceStatusRow()(using _:Messages))
       .expects(*)
       .returning(value)
 
@@ -68,13 +68,13 @@ trait MockLPPSummaryListRowHelper extends MockFactory {
                                  appealLevel: Option[AppealLevelEnum.Value],
                                  previousRejection: Option[AppealLevelEnum.Value]
                                 )(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLPPSummaryListRowHelper.appealStatusRow(_:Option[AppealStatusEnum.Value], _:Option[AppealLevelEnum.Value], _:Option[AppealLevelEnum.Value])(_:Messages))
+    (mockLPPSummaryListRowHelper.appealStatusRow(_:Option[AppealStatusEnum.Value], _:Option[AppealLevelEnum.Value], _:Option[AppealLevelEnum.Value])(using _:Messages))
       .expects(appealStatus, appealLevel, previousRejection, *)
       .returning(value)
 
   def mockPayPenaltyByRow(penalty: LPPDetails)(value: Option[SummaryListRow])
   : CallHandler[Option[SummaryListRow]] =
-    (mockLPPSummaryListRowHelper.payPenaltyByRow(_:LPPDetails)(_:Messages))
+    (mockLPPSummaryListRowHelper.payPenaltyByRow(_:LPPDetails)(using _:Messages))
       .expects(penalty, *)
       .returning(value)
 

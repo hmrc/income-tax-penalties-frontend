@@ -51,3 +51,4 @@ lazy val it = project
   ))
   .settings(Test/logBuffered := false)
   .settings(libraryDependencies ++= AppDependencies.it)
+  .settings(DefaultBuildSettings.targetJvm := "jvm-21")

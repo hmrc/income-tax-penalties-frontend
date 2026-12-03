@@ -45,7 +45,7 @@ class NavBarRetrievalActionSpec extends AnyWordSpec with should.Matchers with Gu
 
   val testAction = new NavBarRetrievalAction(
     messageCountConnector = mockMessageCountConnector
-  )(appConfig, ExecutionContext.global, messagesApi)
+  )(using appConfig, ExecutionContext.global, messagesApi)
 
   def expectedPtaServiceNavigation(implicit messages: Messages): ServiceNavigation = {
     ServiceNavigation(
