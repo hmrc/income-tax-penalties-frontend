@@ -76,7 +76,7 @@ class SecondLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers w
       val data = withTaxYear2027(sampleSecondLPPCalcData())
       val result = helper.getMissedDeadlineAndDailyIncreaseMsgs(data, fixedTimeMachine)
 
-      result._1 shouldBe "Because you missed this deadline by more than 30 days, you will be charged a second late payment penalty."
+      result._1 shouldBe "Because you missed this deadline by more than 30 days, you’ll be charged a second late payment penalty."
       result._2 shouldBe Some("This penalty will increase daily at an annual rate of 10% of the outstanding tax.")
     }
 
@@ -127,7 +127,7 @@ class SecondLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers w
       val result = helper.getFinalUnpaidMsg(data)
 
       val isEstimateMsg = "This penalty is currently an estimate because the outstanding tax for the " + DateFormatter.dateToYearString(data.taxPeriodStartDate) + " to " + DateFormatter.dateToYearString(data.taxPeriodEndDate) + " tax year has not been paid."
-      val stopMsg = "To stop this estimated penalty increasing further, please pay the outstanding tax immediately or set up a payment plan."
+      val stopMsg = "To stop this estimated penalty increasing further, pay the outstanding tax immediately or set up a payment plan."
 
       result shouldBe Some(isEstimateMsg + " " + stopMsg)
     }

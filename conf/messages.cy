@@ -88,11 +88,12 @@ calculation.missedDeadline.lpp1.isPaid = Oherwydd eich bod wedi methu’r dyddia
 calculation.payment.deadline.pfa = Y dyddiad cau ar gyfer talu’r swm ychwanegol oedd {0}.
 calculation.payment.deadline.pfa.tax.year = Mae’ch Ffurflen Dreth ar gyfer y flwyddyn dreth {0} i {1} wedi’i diwygio.
 
-calculation.penalty.amount.ra = Amcangyfrif o swm y gosb:
+calculation.estimated.penalty.amount = Amcangyfrif o swm y gosb:
+calculation.yourEstimatedPenaltyDetails = Manylion eich cosb amcangyfrifedig
+calculation.table.caption.total.estimated.penalty = Cosb amcangyfrifedig
+
 calculation.payment.deadline.ra.tax.year = Mae’r Ffurflen Dreth ar gyfer blwyddyn dreth {0} i {1} wedi’i diwygio. Newidiodd hyn swm y dreth sy’n ddyledus.
 calculation.payment.deadline.ra = Y dyddiad cau ar gyfer talu swm diwygiedig y dreth oedd {0}.
-calculation.yourPenaltyDetails.ra = Manylion eich cosb amcangyfrifedig
-calculation.table.caption.total.penalty.ra = Cosb amcangyfrifedig
 calculation.penaltyDueDate.due.ra.pay.by = Talwch erbyn {0} i atal llog rhag cael ei ychwanegu at eich cosb.
 calculation.penaltyDueDate.due.ra.more.details = Dysgwch ragor am
 calculation.penaltyDueDate.due.ra.more.details.link = gyfraddau llog CThEF

@@ -82,17 +82,18 @@ calculation.charge.reference = Charge reference: {0}
 calculation.pay.penalty.by = Pay penalty by {0}
 calculation.paid.penalty = Penalty paid
 calculation.payment.deadline = The payment deadline for the {0} to {1} tax year was {2}.
-calculation.missedDeadline.lpp1.isEstimate = Because you missed this deadline, you will be charged a late payment penalty.
+calculation.missedDeadline.lpp1.isEstimate = Because you missed this deadline, you’ll be charged a late payment penalty.
 calculation.missedDeadline.lpp1.isDueOrOverdue = Because you missed this deadline, you have been charged a late payment penalty.
 calculation.missedDeadline.lpp1.isPaid = Because you missed this deadline, you were charged a late payment penalty.
 calculation.payment.deadline.pfa = The payment deadline for the extra amount was {0}.
 calculation.payment.deadline.pfa.tax.year = Your tax return for the {0} to {1} tax year has been amended.
 
-calculation.penalty.amount.ra = Estimated penalty amount:
+calculation.estimated.penalty.amount = Estimated penalty amount:
+calculation.yourEstimatedPenaltyDetails = Your estimated penalty details
+calculation.table.caption.total.estimated.penalty = Estimated penalty
+
 calculation.payment.deadline.ra.tax.year = The tax return for the {0} to {1} tax year has been amended. This changed the amount of tax owed.
 calculation.payment.deadline.ra = The deadline for the amended tax amount was {0}.
-calculation.yourPenaltyDetails.ra = Your estimated penalty details
-calculation.table.caption.total.penalty.ra = Estimated penalty
 calculation.penaltyDueDate.due.ra.pay.by = Pay by {0} to stop interest from being added to your penalty.
 calculation.penaltyDueDate.due.ra.more.details = Find out more about
 calculation.penaltyDueDate.due.ra.more.details.link = HMRC interest rates
@@ -117,7 +118,7 @@ calculation.table.amountPaid = Amount paid
 calculation.table.stillToPay = Still to pay
 
 calculation.penalty.isEstimate = This penalty is currently an estimate because the outstanding tax for the {0} to {1} tax year has not been paid.
-calculation.penalty.stopEstimateIncreasing = To stop this estimated penalty increasing further, please pay the outstanding tax immediately or set up a payment plan.
+calculation.penalty.stopEstimateIncreasing = To stop this estimated penalty increasing further, pay the outstanding tax immediately or set up a payment plan.
 
 calculation.penalty.payment.plan.proposed.inset = You proposed a payment plan on {0}. Your penalty will not increase while we review the payment plan.
 calculation.penalty.payment.plan.agreed.h1 = Your payment plan
@@ -126,7 +127,7 @@ calculation.penalty.payment.plan.agreed.p2 = You must keep up with your payments
 calculation.penalty.payment.plan.agreed.bullet1 = we’ll recalculate your penalty to include the time you were in the plan
 calculation.penalty.payment.plan.agreed.bullet2 = your penalty may increase
 
-calculation.missedDeadline.lpp2.isEstimate = Because you missed this deadline by more than 30 days, you will be charged a second late payment penalty.
+calculation.missedDeadline.lpp2.isEstimate = Because you missed this deadline by more than 30 days, you’ll be charged a second late payment penalty.
 calculation.missedDeadline.lpp2.isDueOrOverdue = Because you missed this deadline by more than 30 days, you have been charged a second late payment penalty.
 calculation.missedDeadline.lpp2.isPaid = Because you missed this deadline by more than 30 days, you were charged a second late payment penalty.
 calculation.missedDeadline.lpp2.726.message = By law, we must issue this penalty within 2 years of the end of the tax year.
@@ -136,7 +137,7 @@ calculation.dailyIncrease.lpp2.isDueOrOverdueOrPaid = This penalty increased dai
 
 calculation.calc2.penalty.isEstimate = This penalty is currently an estimate because the outstanding tax for the {0} to {1} tax year has not been paid.
 calculation.calc2.penalty.isEstimate.pfa = This penalty is currently an estimate because the extra amount for the {0} to {1} tax year has not been paid.
-calculation.calc2.penalty.stopEstimateIncreasing = To stop this estimated penalty increasing further, please pay the outstanding tax immediately or set up a payment plan.
+calculation.calc2.penalty.stopEstimateIncreasing = To stop this estimated penalty increasing further, pay the outstanding tax immediately or set up a payment plan.
 
 calculation.calc2.penalty.payment.plan.proposed.inset = You proposed a payment plan on {0}. Your penalty will not increase while we review the payment plan.
 calculation.calc2.penalty.payment.plan.agreed.h1 = Your payment plan

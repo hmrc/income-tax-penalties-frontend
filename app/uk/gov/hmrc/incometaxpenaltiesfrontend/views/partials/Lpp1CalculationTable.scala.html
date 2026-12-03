@@ -31,11 +31,11 @@ govukSummaryList: GovukSummaryList,
 h2: H2
 )
 
-@(calculationData: FirstLatePaymentPenaltyCalculationData, isRevenueAmendment: Boolean)(implicit messages: Messages)
+@(calculationData: FirstLatePaymentPenaltyCalculationData)(implicit messages: Messages)
 
     @penaltyTotalTableHeading: String = @{
-        if (isRevenueAmendment && calculationData.isEstimate) {
-            messages("calculation.table.caption.total.penalty.ra")
+        if (calculationData.isEstimate) {
+            messages("calculation.table.caption.total.estimated.penalty")
         } else {
             messages("calculation.table.caption.total.penalty")
         }

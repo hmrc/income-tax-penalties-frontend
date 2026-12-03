@@ -76,7 +76,7 @@ class FirstLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers wi
   "FirstLatePaymentCalculationHelper.getMissedDeadlineMsg" should {
     "return estimate message when no HR charge exists and tax is unpaid" in {
       val data = withTaxYear2027(sampleFirstLPPCalcData().copy(llpHRCharge = None, incomeTaxIsPaid = false))
-      helper.getMissedDeadlineMsg(data) shouldBe "Because you missed this deadline, you will be charged a late payment penalty."
+      helper.getMissedDeadlineMsg(data) shouldBe "Because you missed this deadline, you’ll be charged a late payment penalty."
     }
 
     "return paid message when paid" in {
@@ -108,7 +108,7 @@ class FirstLatePaymentCalculationHelperSpec extends AnyWordSpec with Matchers wi
       val result = helper.getFinalUnpaidMsg(data, None, timeMachine)
 
       val isEstimateMsg = "This penalty is currently an estimate because the outstanding tax for the " + DateFormatter.dateToYearString(data.taxPeriodStartDate) + " to " + DateFormatter.dateToYearString(data.taxPeriodEndDate) + " tax year has not been paid."
-      val stopMsg = "To stop this estimated penalty increasing further, please pay the outstanding tax immediately or set up a payment plan."
+      val stopMsg = "To stop this estimated penalty increasing further, pay the outstanding tax immediately or set up a payment plan."
       result shouldBe Some(isEstimateMsg + " " + stopMsg)
     }
 

@@ -53,8 +53,8 @@
     @if(calculationData.isPartiallyPaid) {
         <p class="govuk-heading-m" id="youOwe">@messages("calculation.youOwe") £@calculationData.formattedPenaltyAmountOutstanding</p>
     } else {
-        @if(calculationData.isRevenueAmendment && calculationData.isEstimate) {
-            <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.penalty.amount.ra")
+        @if(calculationData.isEstimate) {
+            <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.estimated.penalty.amount")
                 £@calculationData.formattedPenaltyAmount</p>
         } else {
             <p class="govuk-heading-m" id="penaltyAmount">@messages("calculation.penalty.amount")
@@ -121,8 +121,8 @@
     
     @howWeWorkOutThePenaltyAmount(calculationData: FirstLatePaymentPenaltyCalculationData)
 
-    @if(calculationData.isRevenueAmendment && calculationData.isEstimate) {
-        @h2(msg = "calculation.yourPenaltyDetails.ra", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
+    @if(calculationData.isEstimate) {
+        @h2(msg = "calculation.yourEstimatedPenaltyDetails", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
     } else {
         @h2(msg = "calculation.yourPenaltyDetails", elmId = "penaltyDetailsHeading", classes = Some("govuk-heading-m"))
     }
@@ -158,7 +158,7 @@
         <p class="govuk-body" id="breathingSpaceExpired">@messages("calculation.breathingSpace.expired")</p>
     }
 
-    @lpp1CalculationTable(calculationData: FirstLatePaymentPenaltyCalculationData, calculationData.isRevenueAmendment: Boolean)
+    @lpp1CalculationTable(calculationData: FirstLatePaymentPenaltyCalculationData)
 
     @if(!calculationData.incomeTaxIsPaid) {
         <div class="govuk-!-margin-top-7" id="paymentPlanContent">
