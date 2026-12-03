@@ -68,7 +68,7 @@ class PenaltyCalculationControllerSpec extends AnyWordSpec with Matchers with Mo
         breathingSpace = breathingSpace),
       arn = if (isAgent) Some("testArn") else None,
       navBar = None
-    )(FakeRequest())
+    )(using FakeRequest())
   }
 
   def stubAuth(req: AuthenticatedUserWithPenaltyData[AnyContent], isAgent: Boolean): Unit = {
@@ -89,7 +89,7 @@ class PenaltyCalculationControllerSpec extends AnyWordSpec with Matchers with Mo
     lpp2CalculationView = mockLpp2View,
     authActions = mockAuthActions,
     auditService = mockAuditService
-  )(appConfig, mockTimeMachine)
+  )(using appConfig, mockTimeMachine)
 
   def call(id: String,
            isAgent: Boolean = false,
@@ -105,9 +105,9 @@ class PenaltyCalculationControllerSpec extends AnyWordSpec with Matchers with Mo
 
     when(mockTimeMachine.getCurrentDate())
       .thenReturn(today)
-    when(mockLpp1View.apply(any(), any(), any(), any(), any())(any(), any(), any()))
+    when(mockLpp1View.apply(any(), any(), any(), any(), any())(using any(), any(), any()))
       .thenReturn(Html("lpp1"))
-    when(mockLpp2View.apply(any(), any(), any(), any(), any(), any())(any(), any(), any()))
+    when(mockLpp2View.apply(any(), any(), any(), any(), any(), any())(using any(), any(), any()))
       .thenReturn(Html("lpp2"))
   }
 
@@ -132,42 +132,42 @@ class PenaltyCalculationControllerSpec extends AnyWordSpec with Matchers with Mo
   "PenaltyCalculationPage" should {
     "render the LPP1 view and audit when an LPP1 matches" in {
       val result = call(lpp1.principalChargeReference)
-      status(result) shouldBe OK
+      status(result) `shouldBe` OK
       contentAsString(result) shouldBe "lpp1"
-      verify(mockLpp1View).apply(any(), meq(false), any(), any(), any())(any(), any(), any())
+      verify(mockLpp1View).apply(any(), meq(false), any(), any(), any())(using any(), any(), any())
       verifyNoInteractions(mockLpp2View)
-      verify(mockAuditService, times(1)).audit(any())(any())
+      verify(mockAuditService, times(1)).audit(any())(using any())
     }
     "pass isAgent = true through to the view for agents" in {
       status(call(lpp1.principalChargeReference, isAgent = true)) shouldBe OK
-      verify(mockLpp1View).apply(any(), meq(true), any(), any(), any())(any(), any(), any())
+      verify(mockLpp1View).apply(any(), meq(true), any(), any(), any())(using any(), any(), any())
     }
     "render the LPP2 view and audit when an LPP2 matches" in {
       val result = call(lpp2.principalChargeReference, isLPP2 = true, lpps = Seq(lpp2))
-      status(result) shouldBe OK
+      status(result) `shouldBe` OK
       contentAsString(result) shouldBe "lpp2"
       verifyNoInteractions(mockLpp1View)
-      verify(mockAuditService, times(1)).audit(any())(any())
+      verify(mockAuditService, times(1)).audit(any())(using any())
     }
     "redirect home and not audit when no penalty has the given id" in {
       val result = call("UNKOWN")
-      status(result) shouldBe SEE_OTHER
+      status(result) `shouldBe` SEE_OTHER
       redirectLocation(result) shouldBe Some(routes.IndexController.homePage(false).url)
       verifyNoInteractions(mockAuditService, mockLpp1View, mockLpp2View)
     }
     "redirect to the agent home page for agents" in {
       val result = call("UNKOWN", isAgent = true)
-      status(result) shouldBe SEE_OTHER
+      status(result) `shouldBe` SEE_OTHER
       redirectLocation(result) shouldBe Some(routes.IndexController.homePage(true).url)
     }
     "redirect when a LPP1 id is requested as LPP2" in {
       val result = call(lpp1.principalChargeReference, isLPP2 = true)
-      status(result) shouldBe SEE_OTHER
+      status(result) `shouldBe` SEE_OTHER
       verifyNoInteractions(mockAuditService)
     }
     "redirect when an LPP2 id is requested as LPP1" in {
       val result = call(lpp2.principalChargeReference, lpps = Seq(lpp2))
-      status(result) shouldBe SEE_OTHER
+      status(result) `shouldBe` SEE_OTHER
       verifyNoInteractions(mockAuditService)
     }
     "redirect when there are no late payment penalties" in {
@@ -178,7 +178,7 @@ class PenaltyCalculationControllerSpec extends AnyWordSpec with Matchers with Mo
     def isInBreathingSpace(bs: Option[Seq[BreathingSpace]]): Boolean = {
       val captor = ArgumentCaptor.forClass(classOf[java.lang.Boolean])
       status(call(lpp1.principalChargeReference, breathingSpace = bs)) shouldBe OK
-      verify(mockLpp1View).apply(any(), any(), any(), captor.capture(), any())(any(), any(), any())
+      verify(mockLpp1View).apply(any(), any(), any(), captor.capture(), any())(using any(), any(), any())
       captor.getValue.booleanValue()
     }
 

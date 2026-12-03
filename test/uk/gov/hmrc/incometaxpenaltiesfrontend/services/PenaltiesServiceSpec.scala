@@ -39,7 +39,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
 
   class Setup {
 
-    implicit val userRequest: CurrentUserRequest[AnyContentAsEmpty.type] = AuthorisedAndEnrolledIndividual("1234567890", "AA123456A", None, None)(FakeRequest())
+    implicit val userRequest: CurrentUserRequest[AnyContentAsEmpty.type] = AuthorisedAndEnrolledIndividual("1234567890", "AA123456A", None, None)(using FakeRequest())
     implicit val hc: HeaderCarrier = HeaderCarrier()
 
     val mockPenaltiesConnector: PenaltiesConnector = mock[PenaltiesConnector]
@@ -50,7 +50,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
   "getPenaltyDataFromEnrolmentKey" when {
     s"$OK (Ok) is returned from the parser " should {
       "return a Right with the correct model" in new Setup {
-        (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(_:HeaderCarrier))
+        (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(using _:HeaderCarrier))
           .expects(*, *, *)
           .returning(Future.successful(Right(samplePenaltyDetailsModel)))
 
@@ -63,7 +63,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
 
     s"$NO_CONTENT (No content) is returned from the parser" should {
       "return an empty Right PenaltyDetails model" in new Setup {
-        (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(_:HeaderCarrier))
+        (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(using _:HeaderCarrier))
           .expects(*, *, *)
           .returning(Future.successful(Right(PenaltyDetails(None, None, None, None))))
 
@@ -74,7 +74,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
 
       s"$BAD_REQUEST (Bad request) is returned from the parser because of invalid json" should {
         "return a Left with status 400" in new Setup {
-          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(_:HeaderCarrier))
+          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(using _:HeaderCarrier))
             .expects(*, *, *)
             .returning(Future.successful(Left(GetPenaltyDetailsMalformed)))
 
@@ -87,7 +87,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
 
       s"$BAD_REQUEST (Bad request) is returned from the parser" should {
         "return a Left with status 400" in new Setup {
-          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(_:HeaderCarrier))
+          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(using _:HeaderCarrier))
             .expects(*, *, *)
             .returning(Future.successful(Left(GetPenaltyDetailsBadRequest)))
 
@@ -99,7 +99,7 @@ class PenaltiesServiceSpec extends AnyWordSpec with Matchers with PenaltiesDetai
 
       s"an unexpected error is returned from the parser" should {
         "return a Left with the status and message" in new Setup {
-          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(_:HeaderCarrier))
+          (mockPenaltiesConnector.getPenaltyDetails(_: String, _:Option[String])(using _:HeaderCarrier))
             .expects(*, *, *)
             .returning(Future.successful(Left(GetPenaltyDetailsUnexpectedFailure(INTERNAL_SERVER_ERROR))))
 

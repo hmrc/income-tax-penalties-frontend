@@ -35,6 +35,6 @@ class ErrorHandler @Inject()(errorView: ErrorView, agentErrorView: AgentErrorVie
   def showInternalServerError()(implicit request: RequestHeader): Future[Result] =
     internalServerErrorTemplate.map(InternalServerError(_))
 
-  def agentServiceError()(implicit request: Request[_]): Future[Html] =
+  def agentServiceError()(implicit request: Request[?]): Future[Html] =
     Future.successful(agentErrorView())
 }

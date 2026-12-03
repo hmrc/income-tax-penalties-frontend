@@ -76,7 +76,7 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
       communicationsDate <- (json \ "communicationsDate").validateOpt[LocalDate]
       fapIndicator <- (json \ "FAPIndicator").validateOpt[String]
       lateSubmissions <- (json \ "lateSubmissions")
-        .validateOpt[Seq[LateSubmission]](Reads.seq[LateSubmission](lateSubmissionReads))
+        .validateOpt[Seq[LateSubmission]](using Reads.seq[LateSubmission](using lateSubmissionReads))
       expiryReason <- (json \ "expiryReason")
         .validateOpt[ExpiryReasonEnum.Value]
       appealInformation <- (json \ "appealInformation")
@@ -107,19 +107,19 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
     }
 
   lazy val lateSubmissionPenaltyReads: Reads[LateSubmissionPenalty] = (
-    (JsPath \ "summary").read[LSPSummary](lspSummaryReads) and
-      (JsPath \ "details").read[Seq[LSPDetails]](Reads.seq[LSPDetails](lspDetailsReads))
-    )(LateSubmissionPenalty.apply _)
+    (JsPath \ "summary").read[LSPSummary](using lspSummaryReads) and
+      (JsPath \ "details").read[Seq[LSPDetails]](using Reads.seq[LSPDetails](using lspDetailsReads))
+    )(LateSubmissionPenalty.apply)
 
   lazy val timeToPayReads: Reads[TimeToPay] = (
       (JsPath \ "TTPProposalDate").readNullable[LocalDate] and
       (JsPath \ "TTPAgreementDate").readNullable[LocalDate]
-    )(TimeToPay.apply _)
+    )(TimeToPay.apply)
 
   lazy val lppMetadataReads: Reads[LPPDetailsMetadata] = (json: JsValue) =>
     for {
       principalChargeMainTr <- (json \ "mainTransaction").validateOpt[String]
-      timeToPay <- (json \ "timeToPay").validateOpt[Seq[TimeToPay]](Reads.seq[TimeToPay](timeToPayReads))
+      timeToPay <- (json \ "timeToPay").validateOpt[Seq[TimeToPay]](using Reads.seq[TimeToPay](using timeToPayReads))
     } yield {
       LPPDetailsMetadata(
         principalChargeMainTr = principalChargeMainTr.getOrElse("4700"),
@@ -156,7 +156,7 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
       vatOutstandingAmount <- (json \ "vatOutstandingAmount").validateOpt[BigDecimal]
       supplement <- (json\"supplement").validateOpt[Boolean]
       chargeClassificationValue <- (json \ "chargeClassificationValue").validateOpt[String]
-      metadata <- Json.fromJson(json)(lppMetadataReads)
+      metadata <- Json.fromJson(json)(using lppMetadataReads)
     } yield {
       LPPDetails(
         principalChargeReference = principalChargeReference,
@@ -192,7 +192,7 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
 
   lazy val latePaymentPenaltyReads: Reads[LatePaymentPenalty] = (json: JsValue) => {
     for {
-      lppDetails <- (json \ "details").validate[Seq[LPPDetails]](Reads.seq[LPPDetails](lppDetailsReads))
+      lppDetails <- (json \ "details").validate[Seq[LPPDetails]](using Reads.seq[LPPDetails](using lppDetailsReads))
     } yield {
       LatePaymentPenalty(lppDetails = Some(lppDetails))
     }
@@ -201,14 +201,14 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
   lazy val breathingSpaceReads: Reads[BreathingSpace] = (
     (JsPath \ "BSStartDate").read[LocalDate] and
       (JsPath \ "BSEndDate").read[LocalDate]
-    )(BreathingSpace.apply _)
+    )(BreathingSpace.apply)
 
   lazy val penaltyDetailsReads: Reads[PenaltyDetails] = (json: JsValue) => {
     for {
-      totalisations <- (json \ "totalisations").validateOpt[Totalisations](totalisationReads)
-      lateSubmissionPenalty <- (json \ "lateSubmissionPenalty").validateOpt[LateSubmissionPenalty](lateSubmissionPenaltyReads)
-      latePaymentPenalty <- (json \ "latePaymentPenalty").validateOpt[LatePaymentPenalty](latePaymentPenaltyReads)
-      breathingSpace <- (json \ "breathingSpace").validateOpt[Seq[BreathingSpace]](Reads.seq[BreathingSpace](breathingSpaceReads))
+      totalisations <- (json \ "totalisations").validateOpt[Totalisations](using totalisationReads)
+      lateSubmissionPenalty <- (json \ "lateSubmissionPenalty").validateOpt[LateSubmissionPenalty](using lateSubmissionPenaltyReads)
+      latePaymentPenalty <- (json \ "latePaymentPenalty").validateOpt[LatePaymentPenalty](using latePaymentPenaltyReads)
+      breathingSpace <- (json \ "breathingSpace").validateOpt[Seq[BreathingSpace]](using Reads.seq[BreathingSpace](using breathingSpaceReads))
     } yield {
       PenaltyDetails(totalisations,
         lateSubmissionPenalty,

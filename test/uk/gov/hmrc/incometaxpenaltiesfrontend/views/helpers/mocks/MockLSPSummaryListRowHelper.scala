@@ -42,51 +42,51 @@ trait MockLSPSummaryListRowHelper extends MockFactory {
   lazy val mockLSPSummaryListRowHelper: LSPSummaryListRowHelper = mock[LSPSummaryListRowHelper]
 
   def mockMissingOrLateIncomeSourcesSummaryRow(penalty: LSPDetails)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] = {
-    (mockLSPSummaryListRowHelper.missingOrLateIncomeSourcesSummaryRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.missingOrLateIncomeSourcesSummaryRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
   }
 
   def mockPayPenaltyByRow(penalty: LSPDetails, threshold: Int)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] = {
-    (mockLSPSummaryListRowHelper.payPenaltyByRow(_: LSPDetails, _: Int)(_: Messages))
+    (mockLSPSummaryListRowHelper.payPenaltyByRow(_: LSPDetails, _: Int)(using _: Messages))
       .expects(penalty, threshold, *)
       .returning(value)
   }
 
   def mockTaxPeriodSummaryRow(penalty: LSPDetails)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLSPSummaryListRowHelper.taxPeriodSummaryRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.taxPeriodSummaryRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockTaxYearSummaryRow(penalty: LSPDetails)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLSPSummaryListRowHelper.taxYearSummaryRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.taxYearSummaryRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockDueDateSummaryRow(penalty: LSPDetails)(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLSPSummaryListRowHelper.dueDateSummaryRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.dueDateSummaryRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockReceivedDateSummaryRow(penalty: LSPDetails)(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLSPSummaryListRowHelper.receivedDateSummaryRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.receivedDateSummaryRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockPointExpiryDate(penalty: LSPDetails)(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLSPSummaryListRowHelper.pointExpiryDate(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.pointExpiryDate(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(value)
 
   def mockPointExpiredOnRow(penalty: LSPDetails)(value: SummaryListRow): CallHandler[Option[SummaryListRow]] =
-    (mockLSPSummaryListRowHelper.pointExpiredOnRow(_: LSPDetails)(_: Messages))
+    (mockLSPSummaryListRowHelper.pointExpiredOnRow(_: LSPDetails)(using _: Messages))
       .expects(penalty, *)
       .returning(Some(value))
 
 
 
   def mockBreathingSpaceStatusRow()(value: SummaryListRow): CallHandler[SummaryListRow] =
-    (mockLSPSummaryListRowHelper.breathingSpaceStatusRow()(_: Messages))
+    (mockLSPSummaryListRowHelper.breathingSpaceStatusRow()(using _: Messages))
       .expects(*)
       .returning(value)
 
@@ -94,7 +94,7 @@ trait MockLSPSummaryListRowHelper extends MockFactory {
                                  appealLevel: Option[AppealLevelEnum.Value],
                                  previousRejection: Option[AppealLevelEnum.Value]
                                 )(value: Option[SummaryListRow]): CallHandler[Option[SummaryListRow]] =
-    (mockLSPSummaryListRowHelper.appealStatusRow(_:Option[AppealStatusEnum.Value], _:Option[AppealLevelEnum.Value], _:Option[AppealLevelEnum.Value])(_:Messages))
+    (mockLSPSummaryListRowHelper.appealStatusRow(_:Option[AppealStatusEnum.Value], _:Option[AppealLevelEnum.Value], _:Option[AppealLevelEnum.Value])(using _:Messages))
       .expects(appealStatus, appealLevel, previousRejection, *)
       .returning(value)
 

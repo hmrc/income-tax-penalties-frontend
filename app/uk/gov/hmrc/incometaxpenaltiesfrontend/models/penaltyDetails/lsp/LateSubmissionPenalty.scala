@@ -37,7 +37,7 @@ object LateSubmissionPenalty {
   implicit val reads: Reads[LateSubmissionPenalty] = (
     (JsPath \ "lspSummary").read[LSPSummary] and
       (JsPath \ "lspDetails").read[Seq[LSPDetails]]
-    )(LateSubmissionPenalty.apply _)
+    )(LateSubmissionPenalty.apply)
 
 
   implicit val writes: OWrites[LateSubmissionPenalty] = (

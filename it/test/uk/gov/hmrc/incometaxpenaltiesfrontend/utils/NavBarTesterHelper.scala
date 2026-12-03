@@ -22,7 +22,7 @@ import play.api.http.Status.OK
 import play.api.libs.json.Json
 import uk.gov.hmrc.incometaxpenaltiesfrontend.stubs.{AuthStub, IncomeTaxSessionDataStub, MessagesStub}
 
-trait NavBarTesterHelper extends AnyWordSpec with MessagesStub { this: ComponentSpecHelper with AuthStub with IncomeTaxSessionDataStub =>
+trait NavBarTesterHelper extends AnyWordSpec with MessagesStub { this: ComponentSpecHelper & AuthStub & IncomeTaxSessionDataStub =>
   val nino = "AA123456A"
   def testNavBar(url: String, queryParams: Map[String, String] = Map.empty)(runStubs: => Unit = ()): Unit = {
     "Checking the Navigation Bar" when {

@@ -39,13 +39,13 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
   lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
   lazy val errorHandler: ErrorHandler = app.injector.instanceOf[ErrorHandler]
 
-  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledAgent[_] => Assertion
-                        ): AuthorisedAndEnrolledAgent[_] => Future[Result] = testRequest => {
+  def blockWithAssertion(requestTestCase: AuthorisedAndEnrolledAgent[?] => Assertion
+                        ): AuthorisedAndEnrolledAgent[?] => Future[Result] = testRequest => {
     requestTestCase(testRequest)
     Future.successful(Results.Ok("ALL GOOD"))
   }
 
-  val block: AuthorisedAndEnrolledAgent[_] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
+  val block: AuthorisedAndEnrolledAgent[?] => Future[Result] = { _ => Future.successful(Ok("ALL GOOD")) }
 
   val testAction = new RetrieveClientData(
     sessionDataConnector = mockSessionDataConnector,
@@ -54,7 +54,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
     appConfig = appConfig
   )
 
-  lazy val authorisedUserRequest: AuthorisedUserRequest[_] = AuthorisedUserRequest(AffinityGroup.Agent, Some("1"))(FakeRequest())
+  lazy val authorisedUserRequest: AuthorisedUserRequest[?] = AuthorisedUserRequest(AffinityGroup.Agent, Some("1"))(using FakeRequest())
 
   ".refine()" when {
     "the agent has client session data" should {
@@ -67,7 +67,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
             res.arn shouldBe Some("1")
           }
         ))
-        status(result) shouldBe OK
+        status(result) `shouldBe` OK
         contentAsString(result) shouldBe "ALL GOOD"
       }
     }
@@ -76,7 +76,7 @@ class RetrieveClientDataSpec extends AnyWordSpec with should.Matchers with Guice
       "redirect to V&C enter client utr" in {
         mockIncomeTaxSessionDataNotFound()
         val result = testAction.invokeBlock(authorisedUserRequest, block)
-        status(result) shouldBe SEE_OTHER
+        status(result) `shouldBe` SEE_OTHER
         redirectLocation(result).get should include("view/agents/client-utr")
       }
     }

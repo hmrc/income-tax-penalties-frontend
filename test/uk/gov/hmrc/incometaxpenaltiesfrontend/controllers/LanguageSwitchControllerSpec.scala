@@ -34,27 +34,27 @@ class LanguageSwitchControllerSpec extends AnyWordSpec with should.Matchers with
   val testAction = new LanguageSwitchController(
     languageUtils = languageUtils,
     cc = stubControllerComponents()
-  )(appConfig)
+  )(using appConfig)
 
   "LanguageSwitchController" should {
 
     "switch to english and redirect to fallback URL" in {
 
       val result = testAction.switchToLanguage("english")(FakeRequest())
-      status(result) shouldBe SEE_OTHER
-      redirectLocation(result) shouldBe Some("/view-penalty/self-assessment")
+      status(result) `shouldBe` SEE_OTHER
+      redirectLocation(result) `shouldBe` Some("/view-penalty/self-assessment")
 
-      cookies(result).get("PLAY_LANG").get.value shouldBe "en"
+      cookies(result).get("PLAY_LANG").get.value `shouldBe` "en"
 
     }
 
     "switch to Welsh and redirect to fallback URL" in {
 
       val result = testAction.switchToLanguage("cymraeg")(FakeRequest())
-      status(result) shouldBe SEE_OTHER
-      redirectLocation(result) shouldBe Some("/view-penalty/self-assessment")
+      status(result) `shouldBe` SEE_OTHER
+      redirectLocation(result) `shouldBe` Some("/view-penalty/self-assessment")
 
-      cookies(result).get("PLAY_LANG").get.value shouldBe "cy"
+      cookies(result).get("PLAY_LANG").get.value `shouldBe` "cy"
 
     }
   }
@@ -62,10 +62,10 @@ class LanguageSwitchControllerSpec extends AnyWordSpec with should.Matchers with
   "redirect to fallback in English when alternative language is provided" in {
 
     val result = testAction.switchToLanguage("spanish")(FakeRequest())
-    status(result) shouldBe SEE_OTHER
-    redirectLocation(result) shouldBe Some("/view-penalty/self-assessment")
+    status(result) `shouldBe` SEE_OTHER
+    redirectLocation(result) `shouldBe` Some("/view-penalty/self-assessment")
 
-    cookies(result).get("PLAY_LANG").get.value shouldBe "en"
+    cookies(result).get("PLAY_LANG").get.value `shouldBe` "en"
 
   }
 

@@ -99,7 +99,7 @@ trait ComponentSpecHelper
     await(buildClient(uri)
       .withHttpHeaders("Authorization" -> "Bearer 123")
       .withCookies(cookie, mockSessionCookie(isAgent, origin = origin))
-      .withQueryStringParameters(queryParams.toSeq: _*)
+      .withQueryStringParameters(queryParams.toSeq*)
       .get())
   }
 
@@ -111,7 +111,7 @@ trait ComponentSpecHelper
     await(buildClient(uri)
       .withHttpHeaders("Authorization" -> "Bearer 123")
       .withCookies(cookie, mockSessionCookie(isAgent, hasDateInSession = false, origin = origin))
-      .withQueryStringParameters(queryParams.toSeq: _*)
+      .withQueryStringParameters(queryParams.toSeq*)
       .get())
   }
 

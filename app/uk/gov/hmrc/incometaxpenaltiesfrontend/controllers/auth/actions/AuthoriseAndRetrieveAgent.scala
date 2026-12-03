@@ -70,7 +70,7 @@ class AuthoriseAndRetrieveAgent @Inject()(override val authConnector: AuthConnec
               Left(Redirect(routes.IndexController.homePage(isAgent = false))))
         }.recoverWith {
           case authorisationException: AuthorisationException => handleAuthFailure(authorisationException, isAgent = true)
-            (implicitly, implicitly, logger).map(Left(_))
+            (using implicitly, implicitly, logger).map(Left(_))
         }
     }
 }

@@ -135,7 +135,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
                 "their is an outstanding amount, that is not paid at all" should {
 
                   "generate a Due tag model with correct message and class with outstanding amount" in {
-                    (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 7))
+                    (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 7))
                     val tag = tagHelper.getTagStatus(sampleLateSubmissionPenaltyCharge, false, 2)
 
                     tag.classes shouldBe "govuk-tag--yellow"
@@ -143,7 +143,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
                   }
 
                   "generate an Overdue tag model with correct message and class with outstanding amount which is not paid in time" in {
-                    (tm.getCurrentDate _).expects().returning(LocalDate.of(2025, 8, 11))
+                    (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2025, 8, 11))
 
                     val tag = tagHelper.getTagStatus(sampleLateSubmissionPenaltyCharge, false, 2)
 
@@ -155,7 +155,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
                 "their is an outstanding amount, that is partially paid" should {
 
                   "generate a Partially Paid tag model with correct message and class with outstanding amount" in {
-                    (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
+                    (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
                     val tag = tagHelper.getTagStatus(sampleLateSubmissionPenaltyCharge.copy(
                       chargeAmount = Some(BigDecimal(100)),
                       chargeOutstandingAmount = Some(BigDecimal(25.69))
@@ -166,7 +166,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
                   }
 
                   "when left to pay amount has .00 as decimals, then don't show pence" in {
-                    (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
+                    (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
                     val tag = tagHelper.getTagStatus(sampleLateSubmissionPenaltyCharge.copy(
                       chargeAmount = Some(BigDecimal(100)),
                       chargeOutstandingAmount = Some(BigDecimal(25))
@@ -243,7 +243,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
             "the penalty has NOT been paid (NOT accruing interest)" should {
 
               "generate an Estimate tag model with correct message and class" in {
-                (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 7))
+                (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 7))
                 val tag = tagHelper.getTagStatus(sampleUnpaidLPP1.copy(
                   penaltyStatus = LPPPenaltyStatusEnum.Posted),
                   false
@@ -268,7 +268,7 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
             "the penalty has been partially paid" should {
 
               "generate a Paid tag model with correct message and class" in {
-                (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
+                (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 7)).atLeastOnce()
                 val tag = tagHelper.getTagStatus(samplePaidLPP1.copy(
                   penaltyAmountPaid = Some(500),
                   penaltyAmountOutstanding = Some(501.45)

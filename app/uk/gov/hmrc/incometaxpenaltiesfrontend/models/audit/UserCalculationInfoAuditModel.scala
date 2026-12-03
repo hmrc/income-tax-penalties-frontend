@@ -25,9 +25,9 @@ import uk.gov.hmrc.incometaxpenaltiesfrontend.models.penaltyDetails.lpp.{LPPDeta
 case class UserCalculationInfoAuditModel(penaltyNumber: Option[String],
                                          penaltyType: PenaltyType,
                                          penaltyTotalCost: BigDecimal,
-                                         penaltyTotalPaid: BigDecimal)(implicit user: CurrentUserRequest[_]) extends AuditModel {
+                                         penaltyTotalPaid: BigDecimal)(implicit user: CurrentUserRequest[?]) extends AuditModel {
 
-  def this(lppDetails: LPPDetails)(implicit user: CurrentUserRequest[_]) = this(
+  def this(lppDetails: LPPDetails)(implicit user: CurrentUserRequest[?]) = this(
     penaltyNumber = lppDetails.penaltyChargeReference,
     penaltyType = if(lppDetails.penaltyCategory == LPPPenaltyCategoryEnum.LPP2) {
       PenaltyType.LPP2

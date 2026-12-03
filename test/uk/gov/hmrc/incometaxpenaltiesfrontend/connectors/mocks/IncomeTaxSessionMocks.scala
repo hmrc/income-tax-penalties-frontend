@@ -41,22 +41,22 @@ trait IncomeTaxSessionMocks extends MockFactory {
   )
 
   def mockIncomeTaxSessionDataFound(): Unit =
-    (mockSessionDataConnector.getSessionData()(_: HeaderCarrier, _: ExecutionContext))
+    (mockSessionDataConnector.getSessionData()(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *)
       .returning(Future.successful(Right(Some(sessionData))))
 
   def mockIncomeTaxSessionDataNotFound(): Unit =
-    (mockSessionDataConnector.getSessionData()(_: HeaderCarrier, _: ExecutionContext))
+    (mockSessionDataConnector.getSessionData()(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *)
       .returning(Future.successful(Right(None)))
 
   def mockIncomeTaxSessionDataBadRequest(): Unit =
-    (mockSessionDataConnector.getSessionData()(_: HeaderCarrier, _: ExecutionContext))
+    (mockSessionDataConnector.getSessionData()(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *)
       .returning(Future.successful(Left(BadRequest)))
 
   def mockIncomeTaxSessionDataInternalErrorRequest(): Unit =
-    (mockSessionDataConnector.getSessionData()(_: HeaderCarrier, _: ExecutionContext))
+    (mockSessionDataConnector.getSessionData()(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *)
       .returning(Future.successful(Left(UnexpectedFailure(500, "error"))))
 

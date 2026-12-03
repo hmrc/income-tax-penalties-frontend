@@ -28,7 +28,7 @@ object PenaltySuccessResponse {
   implicit val getPenaltyDetailsReads: Reads[PenaltySuccessResponse] = (
     (JsPath \ "success" \ "processingDate").read[String] and
       (JsPath \ "success" \ "penaltyData").readNullable[PenaltyDetails]
-    )(PenaltySuccessResponse.apply _)
+    )(PenaltySuccessResponse.apply)
 
   implicit val writes: Writes[PenaltySuccessResponse] = Writes { pd =>
     Json.obj(

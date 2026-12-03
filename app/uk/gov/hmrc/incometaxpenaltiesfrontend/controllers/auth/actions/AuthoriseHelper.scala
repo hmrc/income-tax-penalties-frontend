@@ -35,7 +35,7 @@ trait AuthoriseHelper {
 
   def handleAuthFailure(authorisationException: AuthorisationException,
                         isAgent: Boolean)
-                       (implicit rh: Request[_],
+                       (implicit rh: Request[?],
                         ec: ExecutionContext,
                         logger: Logger): Future[Result] = {
     authorisationException match {
