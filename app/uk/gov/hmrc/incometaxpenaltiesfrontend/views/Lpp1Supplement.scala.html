@@ -26,6 +26,7 @@
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.helpers.{ContentBlock, TextBlock, BulletList}
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.CalculationFooterLinks
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.HowWeWorkOutThePenaltyAmount
+@import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.PenaltyDetailsDueOverdueInterest
 
 
 @this(
@@ -72,9 +73,9 @@
 
     @if(!calculationData.isPenaltyPaid) {
         @if(calculationData.isPenaltyOverdue) {
-            <p class="govuk-body" id="penaltyOverdue">@messages("calculation.supplementary.dueDateHasPassed.p2")</p>
+            @PenaltyDetailsDueOverdueInterest(isOverdue = true, isAgent = isAgent)
         } else {
-            <p class="govuk-body" id="penaltyDue">@messages("calculation.supplementary.dueDateHasNotPassed.p2", dateToString(calculationData.payPenaltyBy))</p>
+            @PenaltyDetailsDueOverdueInterest(Some(calculationData.payPenaltyBy))
         }
     }
 
@@ -95,7 +96,5 @@
     }
 
     @calculationFooterLinks(calculationData: FirstLatePaymentPenaltyCalculationData, isAgent: Boolean)
-
-
-
+    
 }

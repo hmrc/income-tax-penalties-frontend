@@ -88,14 +88,14 @@ class RevenueAmendmentCalculationControllerISpec extends ControllerISpecHelper
           result.status shouldBe OK
 
           val document = Jsoup.parse(result.body)
-          document.getElementById("penaltyDetailsDuePayBy").text() shouldBe
+          document.getElementById("penaltyDetailsExtraText").text() shouldBe
             s"Pay by ${getDateString(calculationData.payPenaltyBy)} to stop interest from being added to your penalty."
-          document.getElementById("penaltyDetailsDueMoreDetails").text() shouldBe
+          document.getElementById("penaltyDetailsMoreDetails").text() shouldBe
             "Find out more about HMRC interest rates (opens in new tab)."
-          val interestRatesLink = document.select("#penaltyDetailsDueMoreDetails a")
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
           interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
           interestRatesLink.attr("target") shouldBe "_blank"
-          document.getElementById("penaltyDetailsOverdueMoreDetails") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdue") shouldBe null
         }
 
         "render the interest-charged and interest-rate details when the penalty is overdue" in {
@@ -116,9 +116,9 @@ class RevenueAmendmentCalculationControllerISpec extends ControllerISpecHelper
           checkWhatYouOweLink.attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
           checkWhatYouOweLink.text() shouldBe "check what you owe and pay."
 
-          document.getElementById("penaltyDetailsOverdueMoreDetails").text() shouldBe
+          document.getElementById("penaltyDetailsMoreDetails").text() shouldBe
             "Find out more about HMRC interest rates (opens in new tab)."
-          val interestRatesLink = document.select("#penaltyDetailsOverdueMoreDetails a")
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
           interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
           interestRatesLink.attr("target") shouldBe "_blank"
 
