@@ -24,13 +24,14 @@
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.templates.MainTemplate
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.helpers.FirstLatePaymentCalculationHelper
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.Lpp2SupplementaryCalculationSummaryList
-
+@import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.CalculationFooterLinks
+@import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.PenaltyDetailsDueOverdueInterest
 
 @this(
         main: MainTemplate,
-        link: Link,
         p: P,
         govukDetails : GovukDetails,
+        calculationFooterLinks : CalculationFooterLinks,
         lpp2SupplementaryCalculationSummaryList: Lpp2SupplementaryCalculationSummaryList
 )
 
@@ -83,26 +84,14 @@
     <h2 class="govuk-heading-m govuk-!-margin-top-6" id="yourPenaltyDetails">@messages("calculation.supplementary.second.h2")</h2>
     @if(!calculationData.isPenaltyPaid) {
         @if(calculationData.isPenaltyOverdue) {
-            <p class="govuk-body" id="penaltyOverdue">@messages("calculation.supplementary.second.penalty.overdue.text")</p>
+            @PenaltyDetailsDueOverdueInterest(isOverdue = true, isAgent = isAgent)
         } else {
-            <p class="govuk-body" id="penaltyDue">@messages("calculation.supplementary.second.avoid.interest.text", dateToString(calculationData.payPenaltyBy))</p>
+            @PenaltyDetailsDueOverdueInterest(Some(calculationData.payPenaltyBy))
         }
     }
 @lpp2SupplementaryCalculationSummaryList(calculationData: SecondLatePaymentPenaltyCalculationData, timeMachine: TimeMachine, breathingSpaceData)
 
-    <div class="govuk-!-margin-bottom-8">
-        @link(
-            link = uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.routes.IndexController.homePage(isAgent = isAgent).url,
-            messageKey = messages("calculation.supplementary.return.link"),
-            id = Some("returnToIndex")
-        )
-
-        @link(
-            link = appConfig.checkWhatYouOweUrl(isAgent),
-            messageKey = messages("calculation.supplementary.checkWhatYouOwe.link"),
-            id = Some("checkWhatYouOwLink")
-        )
-    </div>
+    @calculationFooterLinks(calculationData: SecondLatePaymentPenaltyCalculationData, isAgent: Boolean)
 
 
 }
