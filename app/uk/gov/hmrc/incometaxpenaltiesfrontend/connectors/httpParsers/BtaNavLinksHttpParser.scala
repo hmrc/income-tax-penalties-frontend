@@ -30,7 +30,7 @@ trait BtaNavLinksHttpParser extends Logging {
     override def read(method: String, url: String, response: HttpResponse): Option[NavContent] =
       response.status match {
         case OK =>
-          logger.debug(s"[BtaNavLinksReads][read] Successful call to retrieve BTA Nav Links.")
+          logger.info(s"[BtaNavLinksReads][read] Successful call to retrieve BTA Nav Links.")
           response.json.validateOpt[NavContent] match {
             case JsSuccess(navLinks, _) =>
               navLinks

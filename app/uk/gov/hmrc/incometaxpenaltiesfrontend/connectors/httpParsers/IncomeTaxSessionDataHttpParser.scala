@@ -42,7 +42,7 @@ object IncomeTaxSessionDataHttpParser extends Logging {
               Left(InvalidJson)
           }
         case NOT_FOUND =>
-          logger.warn(s"[GetSessionData][read] No session data was returned")
+          logger.info(s"[GetSessionData][read] No session data was returned")
           Right(None)
         case BAD_REQUEST =>
           logger.error(s"[GetSessionData][read]: Bad request returned")

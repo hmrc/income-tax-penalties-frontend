@@ -321,7 +321,6 @@ lpp.penaltyType.supplementary.LPP2 = Additional second late payment penalty: £{
 
 # Appeal Status
 # =============
-#TODO: Content for these need to be confirmed by Content Designer (these are placeholders)
 appealStatus.key = Appeal status
 appealStatus.A.01 = Appeal in progress
 appealStatus.A.02 = Under review
