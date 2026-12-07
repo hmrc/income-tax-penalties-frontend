@@ -317,7 +317,6 @@ lpp.penaltyType.supplementary.LPP2 = Ail gosb ychwanegol am dalu’n hwyr: £{0}
 
 # Appeal Status
 # =============
-#TODO: Content for these need to be confirmed by Content Designer (these are placeholders)
 appealStatus.key = Statws yr apêl
 appealStatus.A.01 = Apêl ar y gweill
 appealStatus.A.02 = Dan adolygiad
