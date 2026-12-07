@@ -28,7 +28,8 @@ class FeatureSwitchingModule extends Module with FeatureSwitchRegistry {
   val switches: Seq[FeatureSwitch] = Seq(
     UseStubForBackend,
     UseStubForMessageFrontend,
-    EnableTimeMachineBanner
+    EnableTimeMachineBanner,
+    EnableRevenueAmendments
   )
 
   override def bindings(environment: Environment, configuration: Configuration): Seq[Binding[_]] = {
@@ -51,4 +52,9 @@ case object UseStubForMessageFrontend extends FeatureSwitch {
 case object EnableTimeMachineBanner extends FeatureSwitch {
   override val configName: String = "timeMachineBanner.enabled"
   override val displayName: String = "Enable Time Machine Banner"
+}
+
+case object EnableRevenueAmendments extends FeatureSwitch {
+  override val configName: String = "features.enableRevenueAmendments"
+  override val displayName: String = "Enable Revenue Amendments"
 }
