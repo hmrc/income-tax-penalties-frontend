@@ -306,7 +306,7 @@ lpp.incomeTaxPeriod.value.pfa = Swm ychwanegol sy’n ddyledus i Ffurflen Dreth 
 lpp.incomeTaxDue.key.pfa = Swm ychwanegol sy’n ddyledus
 lpp.incomeTaxPaymentDate.key.pfa = Swm ychwanegol a dalwyd
 
-lpp.incomeTaxPeriod.value.ra = Amended Income Tax for {0} to {1} tax year (Welsh)
+lpp.incomeTaxPeriod.value.ra = Treth Incwm wedi’i diwygio ar gyfer y flwyddyn dreth {0} i {1}
 lpp.incomeTaxDue.key.ra = Swm ychwanegol sy’n ddyledus
 lpp.incomeTaxPaymentDate.key.ra = Swm ychwanegol a dalwyd
 
