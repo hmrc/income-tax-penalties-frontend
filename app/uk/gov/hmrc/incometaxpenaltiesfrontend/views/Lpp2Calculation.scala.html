@@ -24,6 +24,7 @@
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.components._
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.templates.MainTemplate
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.Lpp2CalculationSummaryList
+@import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.PenaltyDetailsDueOverdueInterest
 @import uk.gov.hmrc.incometaxpenaltiesfrontend.views.html.partials.CalculationFooterLinks
 
 @this(
@@ -142,26 +143,11 @@
     @if(!calculationData.isEstimate && !calculationData.isPenaltyPaid) {
         @if(!calculationData.isPenaltyOverdue){
 
-            @if(isRevenueAmendment) {
-                @p(messages("calculation.penaltyDueDate.due.ra.pay.by", dateToString(calculationData.payPenaltyBy)), elmId = Some("penaltyDetailsDuePayBy"))
-                <p class="govuk-body" id="penaltyDetailsDueMoreDetails">
-                    @messages("calculation.penaltyDueDate.due.ra.more.details") <a href="@appConfig.hmrcInterestRatesUrl" target="_blank" class="govuk-link" rel="noopener noreferrer">@messages("calculation.penaltyDueDate.due.ra.more.details.link")</a> @messages("common.opensInNewTab").
-                </p>
-            } else {
-                @p(messages("calculation.penaltyDueDate.due.p", dateToString(calculationData.payPenaltyBy)), elmId = Some("penaltyDetailsExtraText"))
-            }
+           @PenaltyDetailsDueOverdueInterest(Some(calculationData.payPenaltyBy))
 
         } else if(calculationData.isPenaltyOverdue) {
-        @p(messages("calculation.penaltyDueDate.overDue.p"), elmId = Some("penaltyDetailsExtraTextOverdue"))
 
-        @if(isRevenueAmendment) {
-            <p class="govuk-body" id="penaltyDetailsExtraTextOverdueInterestCharged">
-                @messages("calculation.penaltyDueDate.overDue.ra.interest.charged") <a href="@appConfig.checkWhatYouOweUrl(isAgent)" class="govuk-link">@messages("calculation.penaltyDueDate.overDue.ra.interest.charged.link")</a>
-            </p>
-            <p class="govuk-body" id="penaltyDetailsOverdueMoreDetails">
-                @messages("calculation.penaltyDueDate.overDue.ra.more.details") <a href="@appConfig.hmrcInterestRatesUrl" target="_blank" class="govuk-link" rel="noopener noreferrer">@messages("calculation.penaltyDueDate.overDue.ra.more.details.link")</a> @messages("common.opensInNewTab").
-            </p>
-        }
+           @PenaltyDetailsDueOverdueInterest(isOverdue = true, isAgent = isAgent)
         }
 
     }
@@ -192,6 +178,6 @@
         </div>
     }
 
-    @calculationFooterLinks(calculationData: SecondLatePaymentPenaltyCalculationData, isAgent: Boolean, isRevenueAmendment: Boolean)
+    @calculationFooterLinks(calculationData: SecondLatePaymentPenaltyCalculationData, isAgent: Boolean)
 
 }

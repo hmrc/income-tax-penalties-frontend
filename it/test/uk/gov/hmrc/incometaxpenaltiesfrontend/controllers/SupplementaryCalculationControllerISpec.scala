@@ -70,8 +70,15 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("chargeReference").text() shouldBe "Charge reference: PEN1234567"
           document.getElementById("supplementaryReason").text() shouldBe "We issued this additional penalty because the unpaid tax amount used to calculate the earlier penalty was too low."
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
-          document.getElementById("penaltyOverdue") shouldBe null
-          document.getElementById("penaltyDue").text() shouldBe s"To avoid interest charges, you should pay this penalty by ${getDateString(supplementary1LPPCalcData.payPenaltyBy)}."
+          document.getElementById("penaltyDetailsExtraText").text() shouldBe
+            s"Pay by ${getDateString(supplementary1LPPCalcData.payPenaltyBy)} to stop interest from being added to your penalty."
+          document.getElementById("penaltyDetailsExtraTextOverdue") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdueInterestCharged") shouldBe null
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
+          interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
+          interestRatesLink.attr("target") shouldBe "_blank"
+          interestRatesLink.attr("rel") shouldBe "noopener noreferrer"
+          document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("PenaltyAmountDetailsP1").text() shouldBe "A first late payment penalty is made up of two parts."
           document.getElementById("PenaltyAmountDetailsP2").text() shouldBe "We charge:"
@@ -94,8 +101,16 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("chargeReference").text() shouldBe "Charge reference: PEN1234567"
           document.getElementById("supplementaryReason").text() shouldBe "We issued this additional penalty because the unpaid tax amount used to calculate the earlier penalty was too low."
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
-          document.getElementById("penaltyDue") shouldBe null
-          document.getElementById("penaltyOverdue").text() shouldBe "This penalty is overdue. We are charging interest."
+          document.getElementById("penaltyDetailsExtraText") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdue").text() shouldBe "This penalty is overdue. We are charging interest."
+          document.getElementById("penaltyDetailsExtraTextOverdueInterestCharged").text() shouldBe
+            "Interest is charged separately and is not included in the penalty amount. You’ll see any interest due when you check what you owe and pay."
+          document.select("#penaltyDetailsExtraTextOverdueInterestCharged a").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
+          interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
+          interestRatesLink.attr("target") shouldBe "_blank"
+          interestRatesLink.attr("rel") shouldBe "noopener noreferrer"
+          document.select("#checkWhatYouOweLink").isEmpty shouldBe true
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("PenaltyAmountDetailsP1").text() shouldBe "A first late payment penalty is made up of two parts."
           document.getElementById("PenaltyAmountDetailsP2").text() shouldBe "We charge:"
@@ -118,8 +133,9 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("chargeReference").text() shouldBe "Charge reference: PEN1234567"
           document.getElementById("supplementaryReason").text() shouldBe "We issued this additional penalty because the unpaid tax amount used to calculate the earlier penalty was too low."
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
-          document.getElementById("penaltyOverdue") shouldBe null
-          document.getElementById("penaltyDue") shouldBe null
+          document.getElementById("penaltyDetailsExtraText") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdue") shouldBe null
+          document.getElementById("penaltyDetailsMoreDetails") shouldBe null
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("PenaltyAmountDetailsP1").text() shouldBe "A first late payment penalty is made up of two parts."
           document.getElementById("PenaltyAmountDetailsP2").text() shouldBe "We charge:"
@@ -181,8 +197,16 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("yourPenaltyDetails").text() shouldBe "Your penalty details"
-          document.getElementById("penaltyDue").text() shouldBe s"To avoid interest charges, you should pay this penalty by ${getDateString(supplementary2LPPCalcData.payPenaltyBy)}."
-          document.getElementById("penaltyOverdue") shouldBe null
+          document.getElementById("penaltyDetailsExtraText").text() shouldBe
+            s"Pay by ${getDateString(supplementary2LPPCalcData.payPenaltyBy)} to stop interest from being added to your penalty."
+          document.getElementById("penaltyDetailsExtraTextOverdue") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdueInterestCharged") shouldBe null
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
+          interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
+          interestRatesLink.attr("target") shouldBe "_blank"
+          interestRatesLink.attr("rel") shouldBe "noopener noreferrer"
+          document.select("#returnToIndex").attr("href") shouldBe routes.IndexController.homePage(isAgent).url
+          document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
           document.getElementsByClass("govuk-summary-list__key").get(1).text() shouldBe "Annual rate"
           document.getElementsByClass("govuk-summary-list__value").get(1).text() shouldBe "10%"
           document.getElementsByClass("govuk-summary-list__key").get(2).text() shouldBe "Penalty amount"
@@ -206,8 +230,17 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("yourPenaltyDetails").text() shouldBe "Your penalty details"
-          document.getElementById("penaltyOverdue").text() shouldBe "This penalty is overdue. We are charging interest."
-          document.getElementById("penaltyDue") shouldBe null
+          document.getElementById("penaltyDetailsExtraText") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdue").text() shouldBe "This penalty is overdue. We are charging interest."
+          document.getElementById("penaltyDetailsExtraTextOverdueInterestCharged").text() shouldBe
+            "Interest is charged separately and is not included in the penalty amount. You’ll see any interest due when you check what you owe and pay."
+          document.select("#penaltyDetailsExtraTextOverdueInterestCharged a").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
+          val interestRatesLink = document.select("#penaltyDetailsMoreDetails a")
+          interestRatesLink.attr("href") shouldBe appConfig.hmrcInterestRatesUrl
+          interestRatesLink.attr("target") shouldBe "_blank"
+          interestRatesLink.attr("rel") shouldBe "noopener noreferrer"
+          document.select("#returnToIndex").attr("href") shouldBe routes.IndexController.homePage(isAgent).url
+          document.select("#checkWhatYouOweLink").isEmpty shouldBe true
           document.getElementsByClass("govuk-summary-list__key").get(1).text() shouldBe "Annual rate"
           document.getElementsByClass("govuk-summary-list__value").get(1).text() shouldBe "10%"
           document.getElementsByClass("govuk-summary-list__key").get(2).text() shouldBe "Penalty amount"
@@ -231,8 +264,11 @@ class SupplementaryCalculationControllerISpec extends ControllerISpecHelper
           document.getElementById("supplementaryAlert").text() shouldBe "You still need to pay the earlier penalty if you have not paid it."
           document.getElementsByClass("govuk-details__summary-text").text() shouldBe "How we work out the penalty amount"
           document.getElementById("yourPenaltyDetails").text() shouldBe "Your penalty details"
-          document.getElementById("penaltyOverdue") shouldBe null
-          document.getElementById("penaltyDue") shouldBe null
+          document.getElementById("penaltyDetailsExtraText") shouldBe null
+          document.getElementById("penaltyDetailsExtraTextOverdue") shouldBe null
+          document.getElementById("penaltyDetailsMoreDetails") shouldBe null
+          document.select("#returnToIndex").attr("href") shouldBe routes.IndexController.homePage(isAgent).url
+          document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
           document.getElementsByClass("govuk-summary-list__key").get(1).text() shouldBe "Annual rate"
           document.getElementsByClass("govuk-summary-list__value").get(1).text() shouldBe "10%"
           document.getElementsByClass("govuk-summary-list__key").get(2).text() shouldBe "Penalty amount"
