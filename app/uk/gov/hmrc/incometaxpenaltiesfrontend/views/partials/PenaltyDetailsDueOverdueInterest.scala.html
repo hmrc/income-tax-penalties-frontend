@@ -30,7 +30,7 @@
     <p class="govuk-body" id="penaltyDetailsExtraTextOverdueInterestCharged">
         @messages("calculation.penaltyDueDate.overDue.interest.charged")
         <a href="@appConfig.checkWhatYouOweUrl(isAgent)" class="govuk-link">
-            @messages("calculation.penaltyDueDate.overDue.interest.charged.link")
+            @messages("calculation.penaltyDueDate.overDue.interest.charged.link")<span style = "display: inline-block">.</span>
         </a>
     </p>
 } else {

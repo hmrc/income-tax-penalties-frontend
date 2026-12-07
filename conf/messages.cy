@@ -98,7 +98,7 @@ calculation.penaltyDueDate.due.ra.pay.by = Talwch erbyn {0} i atal llog rhag cae
 calculation.penaltyDueDate.more.details = Dysgwch ragor am
 calculation.penaltyDueDate.more.details.link = gyfraddau llog CThEF
 calculation.penaltyDueDate.overDue.interest.charged = Mae llog yn cael ei godi ar wahân, ac nid yw’n cael ei gynnwys yn swm y gosb. Byddwch yn gweld unrhyw log sydd arnoch pan fyddwch yn
-calculation.penaltyDueDate.overDue.interest.charged.link = gwirio’r hyn sydd arnoch ac yn ei dalu.
+calculation.penaltyDueDate.overDue.interest.charged.link = gwirio’r hyn sydd arnoch ac yn ei dalu
 calculation.penaltyDueDate.overDue.ra.more.details = Dysgwch ragor am
 calculation.penaltyDueDate.overDue.ra.more.details.link = gyfraddau llog CThEF
 
