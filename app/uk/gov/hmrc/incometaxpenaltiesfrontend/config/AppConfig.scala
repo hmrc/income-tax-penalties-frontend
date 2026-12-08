@@ -122,6 +122,8 @@ class AppConfig @Inject()(val config: Configuration, servicesConfig: ServicesCon
 
   val hmrcInterestRatesUrl: String = "https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments"
 
+  val agentGuidanceUrl: String = "https://www.gov.uk/guidance/choose-agents-for-making-tax-digital-for-income-tax"
+
   // Service Navigation Links
   lazy val ptaFrontendBase: String = servicesConfig.getString("urls.personalTaxAccountBaseUrl")
   lazy val btaFrontendBase: String = servicesConfig.getString("urls.businessTaxAccountBaseUrl")

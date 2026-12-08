@@ -33,7 +33,7 @@ import uk.gov.hmrc.incometaxpenaltiesfrontend.services.mocks.MockAuditService
 
 import scala.concurrent.Future
 
-class AuthoriseAndRetrieveMDTAgentSpec extends AnyWordSpec with should.Matchers with GuiceOneAppPerSuite with AuthMocks with IncomeTaxSessionMocks with MockAuditService {
+class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers with GuiceOneAppPerSuite with AuthMocks with IncomeTaxSessionMocks with MockAuditService {
 
   lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
   lazy val errorHandler = app.injector.instanceOf[ErrorHandler]

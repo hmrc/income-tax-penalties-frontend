@@ -39,11 +39,11 @@ class CalculationFooterLinksSpec extends AnyWordSpec with Matchers with GuiceOne
 
         "rendering with FirstLatePaymentPenaltyCalculationData" when {
 
-          "penalty is NOT paid" should {
+          "penalty is an estimate" should {
 
             "render the 'Check what you owe' link" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false)
+              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false, isEstimate = true)
 
               val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
@@ -59,9 +59,9 @@ class CalculationFooterLinksSpec extends AnyWordSpec with Matchers with GuiceOne
 
           "penalty IS paid" should {
 
-            "not render the 'Check what you owe' link" in {
+            "render the 'Check what you owe' link" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = true)
+              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = true, isEstimate = false)
 
               val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
@@ -70,60 +70,59 @@ class CalculationFooterLinksSpec extends AnyWordSpec with Matchers with GuiceOne
               document.select("#returnToIndex").attr("href") shouldBe
                 uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.routes.IndexController.homePage(isAgent = isAgent).url
 
-              document.select("#checkWhatYouOweLink").isEmpty shouldBe true
+              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
+            }
+          }
+
+          "penalty is due" should {
+
+            "render the 'Check what you owe' link" in {
+              implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
+              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false, isEstimate = false)
+
+              val html = calculationFooterLinks(calculationData, isAgent)
+              val document = Jsoup.parse(html.toString)
+
+              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
             }
           }
 
           "penalty is overdue, unpaid, and a revenue amendment" should {
 
-            "not render the footer link because it is rendered in the calculation content" in {
+            "not render the footer link because it is rendered inline for an overdue penalty" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
               val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false, isEstimate = false, isOverdue = true)
                 .copy(chargeClassificationValue = Some("RA"))
 
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
+              val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
 
               document.select("#checkWhatYouOweLink").isEmpty shouldBe true
             }
           }
 
-          "penalty is overdue and paid for a revenue amendment" should {
+          "penalty is overdue, unpaid, and not a revenue amendment" should {
 
-            "render the footer link as there is no inline link" in {
+            "not render the footer link because it is rendered inline for an overdue penalty" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = true, isEstimate = false, isOverdue = true)
-                .copy(chargeClassificationValue = Some("RA"))
+              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false, isEstimate = false, isOverdue = true)
 
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
+              val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
 
-              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
+              document.select("#checkWhatYouOweLink").isEmpty shouldBe true
             }
           }
 
-          "penalty is overdue and an estimate for a revenue amendment" should {
-
-            "render the footer link as there is no inline link" in {
-              implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleFirstLPPCalcData(isPenaltyPaid = false, isEstimate = true, isOverdue = true)
-                .copy(chargeClassificationValue = Some("RA"))
-
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
-              val document = Jsoup.parse(html.toString)
-
-              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
-            }
-          }
         }
 
         "rendering with SecondLatePaymentPenaltyCalculationData" when {
 
-          "penalty is NOT paid" should {
+          "penalty is an estimate" should {
 
             "render the 'Check what you owe' link" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = false)
+              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = false, isEstimate = true)
 
               val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
@@ -139,9 +138,9 @@ class CalculationFooterLinksSpec extends AnyWordSpec with Matchers with GuiceOne
 
           "penalty IS paid" should {
 
-            "not render the 'Check what you owe' link" in {
+            "render the 'Check what you owe' link" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = true)
+              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = true, isEstimate = false)
 
               val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
@@ -150,48 +149,36 @@ class CalculationFooterLinksSpec extends AnyWordSpec with Matchers with GuiceOne
               document.select("#returnToIndex").attr("href") shouldBe
                 uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.routes.IndexController.homePage(isAgent = isAgent).url
 
-              document.select("#checkWhatYouOweLink").isEmpty shouldBe true
+              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
             }
           }
 
-          "penalty is overdue, unpaid, and a revenue amendment" should {
+          "penalty is due" should {
 
-            "not render the footer link because it is rendered in the calculation content" in {
+            "render the 'Check what you owe' link" in {
+              implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
+              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = false, isEstimate = false)
+
+              val html = calculationFooterLinks(calculationData, isAgent)
+              val document = Jsoup.parse(html.toString)
+
+              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
+            }
+          }
+
+          "penalty is overdue and unpaid" should {
+
+            "not render the footer link because it is rendered inline for an overdue penalty" in {
               implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
               val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = false, isEstimate = false, isOverdue = true)
 
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
+              val html = calculationFooterLinks(calculationData, isAgent)
               val document = Jsoup.parse(html.toString)
 
               document.select("#checkWhatYouOweLink").isEmpty shouldBe true
             }
           }
 
-          "penalty is overdue and paid for a revenue amendment" should {
-
-            "render the footer link as there is no inline link" in {
-              implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = true, isEstimate = false, isOverdue = true)
-
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
-              val document = Jsoup.parse(html.toString)
-
-              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
-            }
-          }
-
-          "penalty is overdue and an estimate for a revenue amendment" should {
-
-            "render the footer link as there is no inline link" in {
-              implicit val msgs: Messages = messagesApi.preferred(Seq(Lang("en")))
-              val calculationData = sampleSecondLPPCalcData(isPenaltyPaid = false, isEstimate = true, isOverdue = true)
-
-              val html = calculationFooterLinks(calculationData, isAgent, isRevenueAmendment = true)
-              val document = Jsoup.parse(html.toString)
-
-              document.select("#checkWhatYouOweLink").attr("href") shouldBe appConfig.checkWhatYouOweUrl(isAgent)
-            }
-          }
         }
       }
     }

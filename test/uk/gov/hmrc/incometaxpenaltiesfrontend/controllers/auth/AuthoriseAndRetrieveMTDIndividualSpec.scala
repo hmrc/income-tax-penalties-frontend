@@ -32,7 +32,7 @@ import uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.auth.models.Authorised
 
 import scala.concurrent.Future
 
-class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matchers with GuiceOneAppPerSuite with AuthMocks {
+class AuthoriseAndRetrieveMTDIndividualSpec extends AnyWordSpec with should.Matchers with GuiceOneAppPerSuite with AuthMocks {
 
   lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
   lazy val errorHandler = app.injector.instanceOf[ErrorHandler]
@@ -76,7 +76,8 @@ class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matc
             "return an error" in {
               mockAuthenticatedMTDIndorOrg(affinityGroup, hasEnrolment = false)
               val result = testAction.invokeBlock(FakeRequest(),block)
-              status(result) shouldBe INTERNAL_SERVER_ERROR
+              status(result) shouldBe SEE_OTHER
+              redirectLocation(result).get should include("/cannot-access-service")
             }
           }
 
@@ -84,7 +85,8 @@ class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matc
             "return an error" in {
               mockAuthenticatedMTDIndorOrg(affinityGroup, hasNino = false)
               val result = testAction.invokeBlock(FakeRequest(),block)
-              status(result) shouldBe INTERNAL_SERVER_ERROR
+              status(result) shouldBe SEE_OTHER
+              redirectLocation(result).get should include("/cannot-access-service")
             }
           }
         }
@@ -103,6 +105,7 @@ class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matc
       "redirect to invalid enrolment error page" in {
         mockAuthenticatedWithNoMTDEnrolment()
         val result = testAction.invokeBlock(FakeRequest(),block)
+        status(result) shouldBe SEE_OTHER
         redirectLocation(result).get should include("/cannot-access-service")
       }
     }
@@ -132,6 +135,7 @@ class AuthoriseAndRetrieveMDTIndividualSpec extends AnyWordSpec with should.Matc
         mockAuthenticatedBearerTokenExpired()
 
         val result = testAction.invokeBlock(FakeRequest(), block)
+        status(result) shouldBe SEE_OTHER
         redirectLocation(result).get should include("/timed-out")
       }
     }
