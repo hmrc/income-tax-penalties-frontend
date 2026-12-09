@@ -96,11 +96,9 @@ calculation.payment.deadline.ra.tax.year = Mae’r Ffurflen Dreth ar gyfer blwyd
 calculation.payment.deadline.ra = Y dyddiad cau ar gyfer talu swm diwygiedig y dreth oedd {0}.
 calculation.penaltyDueDate.due.ra.pay.by = Talwch erbyn {0} i atal llog rhag cael ei ychwanegu at eich cosb.
 calculation.penaltyDueDate.more.details = Dysgwch ragor am
-calculation.penaltyDueDate.more.details.link = gyfraddau llog CThEF
+calculation.penaltyDueDate.more.details.link = gyfraddau llog CThEF (yn agor tab newydd)
 calculation.penaltyDueDate.overDue.interest.charged = Mae llog yn cael ei godi ar wahân, ac nid yw’n cael ei gynnwys yn swm y gosb. Byddwch yn gweld unrhyw log sydd arnoch pan fyddwch yn
 calculation.penaltyDueDate.overDue.interest.charged.link = gwirio’r hyn sydd arnoch ac yn ei dalu
-calculation.penaltyDueDate.overDue.ra.more.details = Dysgwch ragor am
-calculation.penaltyDueDate.overDue.ra.more.details.link = gyfraddau llog CThEF
 
 calculation.yourPenaltyDetails = Manylion eich cosb
 calculation.yourPaymentDetails = Eich manylion talu
@@ -326,7 +324,6 @@ appealStatus.B.03 = Apêl lwyddiannus
 appealStatus.C.01 = Apêl wedi’i gwrthod
 appealStatus.C.02 = Penderfyniad wedi’i gadarnhau
 appealStatus.C.03 = Penderfyniad wedi’i gadarnhau
-
 
 
 # Card Footer Links
