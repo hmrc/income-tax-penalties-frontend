@@ -99,8 +99,6 @@ calculation.penaltyDueDate.more.details = Find out more about
 calculation.penaltyDueDate.more.details.link = HMRC interest rates (opens in new tab)
 calculation.penaltyDueDate.overDue.interest.charged = Interest is charged separately and is not included in the penalty amount. You’ll see any interest due when you
 calculation.penaltyDueDate.overDue.interest.charged.link = check what you owe and pay
-calculation.penaltyDueDate.overDue.ra.more.details = Find out more about
-calculation.penaltyDueDate.overDue.ra.more.details.link = HMRC interest rates
 
 calculation.yourPenaltyDetails = Your penalty details
 calculation.yourPaymentDetails = Your payment details
