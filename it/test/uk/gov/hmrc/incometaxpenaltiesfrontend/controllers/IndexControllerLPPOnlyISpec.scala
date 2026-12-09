@@ -38,7 +38,7 @@ class IndexControllerLPPOnlyISpec extends LPPControllerHelper with FeatureSwitch
   }
 
   setFeatureDate(None)
-  val currentDate: LocalDate = getFeatureDate(appConfig)
+  val currentDate: LocalDate = getFeatureDate(using appConfig)
 
   lppUsers.foreach { case (nino, userdetails) =>
 
@@ -101,7 +101,7 @@ class IndexControllerLPPOnlyISpec extends LPPControllerHelper with FeatureSwitch
             validatePenaltyOverview(document, userdetails.expectedOverviewText)
             validatePenaltyTabs(document)
             if (userdetails.numberOfLSPPenalties == 0) {
-              validateNoLSPPenalties(document, true)
+              validateNoLSPPenalties(document)
             }
             val lppTab = getLPPTabContent(document)
             lppTab.getElementById("lppHeading").text() shouldBe "Late payment penalties"

@@ -61,7 +61,7 @@ class SupplementaryCalculationController @Inject()(override val controllerCompon
           case Some(lppDetails) =>
             logger.info(s"[SupplementaryCalculationController][supplementaryCalculationPage] Found LPP1 supplement for penaltyId=$penaltyId")
             val auditEvent = new UserCalculationInfoAuditModel(lppDetails)
-            auditService.audit(auditEvent)(implicitly)
+            auditService.audit(auditEvent)(using implicitly)
             Ok(lpp1SupplementView(new FirstLatePaymentPenaltyCalculationData(lppDetails), isAgent))
           case _ =>
             logger.warn(
@@ -84,7 +84,7 @@ class SupplementaryCalculationController @Inject()(override val controllerCompon
           case Some(lppDetails) =>
             logger.info(s"[SupplementaryCalculationController][supplementaryCalculationPageLPP2] Found LPP2 supplement for penaltyId=$penaltyId penaltyChargeReference=${lppDetails.penaltyChargeReference}")
             val auditEvent = new UserCalculationInfoAuditModel(lppDetails)
-            auditService.audit(auditEvent)(implicitly)
+            auditService.audit(auditEvent)(using implicitly)
             Ok(lpp2Supplement(new SecondLatePaymentPenaltyCalculationData(lppDetails), isAgent, timeMachine, currentUserRequest.penaltyDetails.breathingSpace))
           case _ =>
             logger.warn(

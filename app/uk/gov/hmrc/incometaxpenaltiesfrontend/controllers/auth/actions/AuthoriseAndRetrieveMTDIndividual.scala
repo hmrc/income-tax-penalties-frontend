@@ -78,7 +78,7 @@ class AuthoriseAndRetrieveMTDIndividual @Inject()(override val authConnector: Au
           Future.successful(Left(Redirect(routes.InvalidEnrolmentController.onPageLoad())))
       }.recoverWith {
         case authorisationException: AuthorisationException =>
-          handleAuthFailure(authorisationException, isAgent = false)(implicitly, implicitly, logger).map(Left(_))
+          handleAuthFailure(authorisationException, isAgent = false)(using implicitly, implicitly, logger).map(Left(_))
       }
   }
 

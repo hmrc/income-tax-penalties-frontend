@@ -35,6 +35,6 @@ trait IncomeTaxSessionDataStub extends WiremockMethods {
 
   def stubGetIncomeTaxSessionDataSuccessResponse[T](nino: String): Unit =
     when(method = GET, uri = incomeTaxSessionDataUrl)
-      .thenReturn(status = OK, body = sessionData(nino))(SessionData.fmt)
+      .thenReturn(status = OK, body = sessionData(nino))(using SessionData.fmt)
 
 }

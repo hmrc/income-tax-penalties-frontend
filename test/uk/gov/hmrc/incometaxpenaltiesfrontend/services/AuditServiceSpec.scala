@@ -44,7 +44,7 @@ class AuditServiceSpec extends AnyWordSpec with Matchers with MockFactory { this
 
     "audit an explicit event" in {
 
-      (auditConnector.sendExplicitAudit(_: String, _: JsValue)(_: HeaderCarrier, _: ExecutionContext, _: Writes[JsValue]))
+      (auditConnector.sendExplicitAudit(_: String, _: JsValue)(using _: HeaderCarrier, _: ExecutionContext, _: Writes[JsValue]))
         .expects(testAuditModel.auditType, testAuditModel.detail, *, *, *)
         .returning(*)
 

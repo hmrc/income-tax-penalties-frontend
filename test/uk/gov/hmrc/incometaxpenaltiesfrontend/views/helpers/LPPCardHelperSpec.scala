@@ -111,7 +111,7 @@ class LPPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                   if(isBreathingSpace) {
                     mockBreathingSpaceStatusRow()(testBreathingSpaceRow)
                   } else {
-                    (tm.getCurrentDate _).expects().returning(LocalDate.of(2025, 1, 1)).once()
+                    (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2025, 1, 1)).once()
                   }
 
                   lppSummaryListRowHelper.createLatePaymentPenaltyCards(Seq(penalty1 -> 1), isBreathingSpace).head.cardTitle shouldBe
@@ -139,7 +139,7 @@ class LPPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                   if(isBreathingSpace) {
                     mockBreathingSpaceStatusRow()(testBreathingSpaceRow)
                   }
-                  if (!isBreathingSpace) (tm.getCurrentDate _).expects().returning(LocalDate.of(2025, 1, 1)).twice()
+                  if (!isBreathingSpace) (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2025, 1, 1)).twice()
 
                   lppSummaryListRowHelper.createLatePaymentPenaltyCards(Seq(penalty1 -> 1), isBreathingSpace) shouldBe
                     Seq(LatePaymentPenaltySummaryCard(

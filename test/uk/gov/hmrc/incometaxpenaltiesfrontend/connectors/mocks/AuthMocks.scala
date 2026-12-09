@@ -89,68 +89,68 @@ trait AuthMocks extends MockFactory {
   }
 
   def mockAuthenticated(af: AffinityGroup, hasNino: Boolean = true, hasEnrolment: Boolean = true): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: RetrievalInitial)(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: RetrievalInitial)(using _: HeaderCarrier, _: ExecutionContext))
       .expects(predicateInitial, retrievalInitial, *, *)
       .returning(Future.successful(getInitialAuthResponse(af, hasNino, hasEnrolment)))
   }
 
   def mockAuthenticatedAgent(hasEnrolment: Boolean = true, af: AffinityGroup = AffinityGroup.Agent): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: RetrievalAgent)(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: RetrievalAgent)(using _: HeaderCarrier, _: ExecutionContext))
       .expects(predicateInitial, retrievalAgent, *, *)
       .returning(Future.successful(getAgentAuthResponse(hasEnrolment, af)))
   }
 
   def mockAuthenticatedAgentNoAssigment(): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: RetrievalAgent)(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: RetrievalAgent)(using _: HeaderCarrier, _: ExecutionContext))
       .expects(predicateInitial, retrievalAgent, *, *)
       .returning(Future.failed(InsufficientEnrolments("NO_ASSIGNMENT")))
   }
 
   def mockAuthenticatedMTDIndorOrg(af: AffinityGroup, hasNino: Boolean = true, hasEnrolment: Boolean = true): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: RetrievalInitial)(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: RetrievalInitial)(using _: HeaderCarrier, _: ExecutionContext))
       .expects(predicateMTDIndOrOrg, retrievalInitial, *, *)
       .returning(Future.successful(getInitialAuthResponse(af, hasNino, hasEnrolment)))
   }
 
   def mockAuthEnrolledAgent(): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, EmptyRetrieval, *, *)
       .returning(Future.successful(EmptyRetrieval))
   }
 
   def mockAgentWithoutDelegatedEnrolment(): Unit = {
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, EmptyRetrieval, *, *)
       .returning(Future.failed(InsufficientEnrolments("No MTDIT enrolment")))
   }
 
   def mockAuthenticatedWithNoAffinityGroup(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Unit])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(UnsupportedAffinityGroup("No affinity group")))
 
   def mockAgentWithoutAgentEnrolment(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(InsufficientEnrolments("No HMRC-AS-AGENT enrolment")))
 
   def mockAuthenticatedWithNoMTDEnrolment(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(InsufficientEnrolments("No MTDIT enrolment")))
 
   def mockAuthenticatedNoActiveSession(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(MissingBearerToken("No token")))
 
   def mockAuthenticatedBearerTokenExpired(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(BearerTokenExpired("expired")))
 
   def mockAuthenticatedFailure(): Unit =
-    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(_: HeaderCarrier, _: ExecutionContext))
+    (mockAuthConnector.authorise(_: Predicate, _: Retrieval[Any])(using _: HeaderCarrier, _: ExecutionContext))
       .expects(*, *, *, *)
       .returning(Future.failed(InternalError("There has been an error")))
 }

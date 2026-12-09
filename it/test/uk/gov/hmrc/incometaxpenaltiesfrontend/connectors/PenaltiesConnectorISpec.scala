@@ -54,14 +54,14 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "an individual has Late Payment Metadata" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino").thenReturn(status = OK, body = PenaltySuccessResponse("22/01/2023", Some(samplePenaltyDetailsModel)))
 
-        val result: GetPenaltyDetailsResponse = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+        val result: GetPenaltyDetailsResponse = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
         result shouldBe Right(samplePenaltyDetailsModel)
       }
 
       "a client has Late Payment Metadata" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino\\?arn=$testArn").thenReturn(status = OK, body = PenaltySuccessResponse("22/01/2023", Some(samplePenaltyDetailsModel)))
 
-        val result: GetPenaltyDetailsResponse = await(connector.getPenaltyDetails(testNino, Some(testArn))(HeaderCarrier()))
+        val result: GetPenaltyDetailsResponse = await(connector.getPenaltyDetails(testNino, Some(testArn))(using HeaderCarrier()))
 
         result shouldBe Right(samplePenaltyDetailsModel)
       }
@@ -69,7 +69,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "an individual does not have metadata" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino").thenReturn(status = OK, body = PenaltySuccessResponse("22/01/2023", Some(samplePenaltyDetailsModelWithoutMetadata)))
 
-        val result = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
 
         result shouldBe Right(samplePenaltyDetailsModelWithoutMetadata)
       }
@@ -77,7 +77,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "a client does not have metadata" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino\\?arn=$testArn").thenReturn(status = OK, body = PenaltySuccessResponse("22/01/2023", Some(samplePenaltyDetailsModelWithoutMetadata)))
 
-        val result = await(connector.getPenaltyDetails(testNino, Some(testArn))(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino, Some(testArn))(using HeaderCarrier()))
 
         result shouldBe Right(samplePenaltyDetailsModelWithoutMetadata)
       }
@@ -85,7 +85,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "an individual does not have any penalty details" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino").thenReturn(status = NO_CONTENT, body = Json.obj())
 
-        val result = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
 
         result shouldBe Right(PenaltyDetails(None, None, None, None))
       }
@@ -93,7 +93,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "a client does not have any penalty details" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino\\?arn=$testArn").thenReturn(status = NO_CONTENT, body = Json.obj())
 
-        val result = await(connector.getPenaltyDetails(testNino, Some(testArn))(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino, Some(testArn))(using HeaderCarrier()))
 
         result shouldBe Right(PenaltyDetails(None, None, None, None))
       }
@@ -184,7 +184,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino").thenReturn(status = OK, body = ifPenaltiesResponse)
 
-        val result = await(connector.getPenaltyDetails(testNino, None)(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino, None)(using HeaderCarrier()))
 
         result.isRight shouldBe true
       }
@@ -196,7 +196,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
         withCaptureOfLoggingFrom(pagerDutyLogger) {
           logs => {
-            val result = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+            val result = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
             logs.exists(_.getMessage.contains(PagerDutyKeys.RECEIVED_4XX_FROM_PENALTIES_BACKEND.toString)) shouldBe true
             result shouldBe Left(GetPenaltyDetailsBadRequest)
           }
@@ -206,7 +206,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "invalid Json is returned" in {
         when(GET, uri = s"/penalties/ITSA/etmp/penalties/NINO/$testNino").thenReturn(status = OK, body = Json.obj("success" -> "ERROR"))
 
-        val result = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+        val result = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
 
         result shouldBe Left(GetPenaltyDetailsMalformed)
       }
@@ -216,7 +216,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
         withCaptureOfLoggingFrom(pagerDutyLogger) {
           logs => {
-            val result = await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+            val result = await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
             logs.exists(_.getMessage.contains(PagerDutyKeys.RECEIVED_5XX_FROM_PENALTIES_BACKEND.toString)) shouldBe true
             result shouldBe Left(GetPenaltyDetailsUnexpectedFailure(INTERNAL_SERVER_ERROR))
           }
@@ -230,7 +230,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "the call succeeds and the body can be parsed" in {
         stubGetComplianceData(testNino, testFromDate, testPoCAchievementDate)(OK, Json.toJson(sampleCompliancePayload))
 
-        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
         result shouldBe Right(sampleCompliancePayload)
       }
@@ -241,7 +241,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
         enable(UseStubForBackend)
         stubGetComplianceDataFromStub(testNino, testFromDate, testPoCAchievementDate)(OK, Json.toJson(sampleCompliancePayload))
 
-        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
         result shouldBe Right(sampleCompliancePayload)
       }
@@ -251,7 +251,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "the call returns a OK response however the body is not parsable as a model" in {
         stubGetComplianceData(testNino, testFromDate, testPoCAchievementDate)(OK, Json.toJson(Json.obj("invalid" -> "json")))
 
-        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
         result shouldBe Left(ComplianceDataMalformed)
       }
@@ -259,7 +259,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "the call returns a Not Found status" in {
         stubGetComplianceData(testNino, testFromDate, testPoCAchievementDate)(NOT_FOUND, Json.toJson(Json.obj()))
 
-        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
         result shouldBe Left(ComplianceDataNoData)
       }
@@ -267,7 +267,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
       "the call returns an unmatched response" in {
         stubGetComplianceData(testNino, testFromDate, testPoCAchievementDate)(SERVICE_UNAVAILABLE, Json.toJson(Json.obj()))
 
-        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+        val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
         result shouldBe Left(ComplianceDataUnexpectedFailure(SERVICE_UNAVAILABLE))
       }
@@ -277,7 +277,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
         withCaptureOfLoggingFrom(pagerDutyLogger) {
           logs => {
-            val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+            val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
             result shouldBe Left(ComplianceDataUnexpectedFailure(BAD_REQUEST))
             logs.exists(_.getMessage.contains(PagerDutyKeys.RECEIVED_4XX_FROM_PENALTIES_BACKEND.toString)) shouldBe true
@@ -290,7 +290,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
         withCaptureOfLoggingFrom(pagerDutyLogger) {
           logs => {
-            val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+            val result: ComplianceDataResponse = await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
             result shouldBe Left(ComplianceDataUnexpectedFailure(INTERNAL_SERVER_ERROR))
             logs.exists(_.getMessage.contains(PagerDutyKeys.RECEIVED_5XX_FROM_PENALTIES_BACKEND.toString)) shouldBe true
@@ -306,7 +306,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
       withCaptureOfLoggingFrom(penaltiesConnectorLogger) {
         logs => {
-          await(connector.getPenaltyDetails(testNino)(HeaderCarrier()))
+          await(connector.getPenaltyDetails(testNino)(using HeaderCarrier()))
 
           // The request should still be logged at INFO level...
           logs.exists(_.getLevel.toString == "INFO") shouldBe true
@@ -321,7 +321,7 @@ class PenaltiesConnectorISpec extends ComponentSpecHelper with LogCapturing with
 
       withCaptureOfLoggingFrom(penaltiesConnectorLogger) {
         logs => {
-          await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(HeaderCarrier()))
+          await(connector.getComplianceData(testNino, testFromDate, testPoCAchievementDate)(using HeaderCarrier()))
 
           logs.exists(_.getLevel.toString == "INFO") shouldBe true
           logs.exists(_.getMessage.contains(testNino)) shouldBe false

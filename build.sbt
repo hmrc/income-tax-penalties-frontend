@@ -2,7 +2,7 @@ import sbt.Test
 import uk.gov.hmrc.DefaultBuildSettings
 
 ThisBuild / majorVersion := 1
-ThisBuild / scalaVersion := "3.3.8"
+ThisBuild / scalaVersion := "3.10.1"
 
 lazy val microservice = Project("income-tax-penalties-frontend", file("."))
   .enablePlugins(play.sbt.PlayScala, SbtDistributablesPlugin)
@@ -18,13 +18,15 @@ lazy val microservice = Project("income-tax-penalties-frontend", file("."))
       "-Wconf:msg=unused&src=.*Routes\\.scala:s",
       "-Wconf:msg=unused&src=.*ReverseRoutes\\.scala:s",
       "-Wconf:msg=Flag.*repeatedly:s",
-      "-Wconf:msg=Setting -Wunused set to all redundantly:s"
+      "-Wconf:msg=Setting -Wunused set to all redundantly:s",
+      "-Wconf:msg=ArrowAssoc:s",
+      "-Wconf:msg=encoding:s"
     ),
       pipelineStages := Seq(gzip),
       PlayKeys.playDefaultPort := 9185
   )
   .settings(Test/logBuffered := false)
-  .settings(CodeCoverageSettings.settings: _*)
+  .settings(CodeCoverageSettings.settings*)
   .settings(TwirlKeys.templateImports ++= Seq(
       "uk.gov.hmrc.govukfrontend.views.html.components._",
       "uk.gov.hmrc.hmrcfrontend.views.html.components._",
@@ -32,9 +34,10 @@ lazy val microservice = Project("income-tax-penalties-frontend", file("."))
       "uk.gov.hmrc.govukfrontend.views.html.components.implicits._"
 
   ))
-  .settings(inConfig(Test)(testSettings): _*)
+  .settings(inConfig(Test)(testSettings)*)
+  .settings(DefaultBuildSettings.targetJvm := "jvm-21")
 
-lazy val testSettings: Seq[Def.Setting[_]] = Seq(
+lazy val testSettings: Seq[Def.Setting[?]] = Seq(
   unmanagedSourceDirectories += baseDirectory.value / "test-fixtures",
   Test / javaOptions += "-Dlogger.resource=logback-test.xml",
 )
@@ -48,3 +51,4 @@ lazy val it = project
   ))
   .settings(Test/logBuffered := false)
   .settings(libraryDependencies ++= AppDependencies.it)
+  .settings(DefaultBuildSettings.targetJvm := "jvm-21")

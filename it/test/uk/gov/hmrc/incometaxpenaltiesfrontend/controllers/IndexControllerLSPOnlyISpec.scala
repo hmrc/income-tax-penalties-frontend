@@ -38,7 +38,7 @@ class IndexControllerLSPOnlyISpec extends LSPControllerHelper with FeatureSwitch
   }
 
   setFeatureDate(None)
-  val currentDate: LocalDate = getFeatureDate(appConfig)
+  val currentDate: LocalDate = getFeatureDate(using appConfig)
   
   "GET /view-penalty/self-assessment" when {
     "the call to penalties backend returns data" should {

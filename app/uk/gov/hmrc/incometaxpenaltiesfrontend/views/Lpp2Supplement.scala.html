@@ -35,7 +35,7 @@
         lpp2SupplementaryCalculationSummaryList: Lpp2SupplementaryCalculationSummaryList
 )
 
-@(calculationData: SecondLatePaymentPenaltyCalculationData, isAgent: Boolean, timeMachine: TimeMachine, breathingSpaceData: Option[Seq[BreathingSpace]])(implicit request: Request[_], messages: Messages, appConfig: AppConfig)
+@(calculationData: SecondLatePaymentPenaltyCalculationData, isAgent: Boolean, timeMachine: TimeMachine, breathingSpaceData: Option[Seq[BreathingSpace]])(implicit request: Request[?], messages: Messages, appConfig: AppConfig)
 
 @SupplementaryPenaltyAmountDetails = {
     <p class="govuk-body" id="SupplementaryPenaltyAmountDetailsP1">@messages("calculation.supplementary.details.p1", calculationData.penaltyPercentage.toString())</p>

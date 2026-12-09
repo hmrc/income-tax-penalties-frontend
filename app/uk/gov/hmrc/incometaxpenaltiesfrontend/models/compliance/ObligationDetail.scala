@@ -33,7 +33,7 @@ object ObligationDetail {
 
   val auditWrites: Writes[ObligationDetail] = Writes { model =>
     Json.obj(
-      "status" -> Json.toJson(model.status)(ComplianceStatusEnum.auditWrites),
+      "status" -> Json.toJson(model.status)(using ComplianceStatusEnum.auditWrites),
       "inboundCorrespondenceFromDate" -> model.inboundCorrespondenceFromDate,
       "inboundCorrespondenceToDate" -> model.inboundCorrespondenceToDate,
       "inboundCorrespondenceDueDate" -> model.inboundCorrespondenceDueDate,

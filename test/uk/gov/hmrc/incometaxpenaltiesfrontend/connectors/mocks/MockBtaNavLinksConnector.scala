@@ -29,6 +29,6 @@ trait MockBtaNavLinksConnector extends MockFactory { this: TestSuite =>
   val mockBtaNavLinksConnector: BtaNavLinksConnector = mock[BtaNavLinksConnector]
 
   def mockGetBtaNavLinks()(response: Future[Option[NavContent]]): Unit =
-    (mockBtaNavLinksConnector.getBtaNavLinks()(_:HeaderCarrier, _:ExecutionContext)).expects(*,*).returning(response)
+    (mockBtaNavLinksConnector.getBtaNavLinks()(using _:HeaderCarrier, _:ExecutionContext)).expects(*,*).returning(response)
 
 }

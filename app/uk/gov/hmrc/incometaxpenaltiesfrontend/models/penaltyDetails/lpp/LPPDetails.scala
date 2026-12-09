@@ -156,7 +156,7 @@ object LPPDetails extends JsonUtils {
         vatOutstandingAmount <- (json \ "vatOutstandingAmount").validateOpt[BigDecimal]
         supplement <- (json \ "supplement").validateOpt[Boolean]
         chargeClassificationValue <- (json \ "chargeClassificationValue").validateOpt[String]
-        metadata <- Json.fromJson(json)(LPPDetailsMetadata.format)
+        metadata <- Json.fromJson(json)(using LPPDetailsMetadata.format)
       } yield {
         LPPDetails(
           principalChargeReference = principalChargeReference,
@@ -240,7 +240,7 @@ object LPPDetailsMetadata {
   private val reads: Reads[LPPDetailsMetadata] = (json: JsValue) =>
     for {
       principalChargeMainTr  <- (json \ "principalChargeMainTr").validate[String]
-      timeToPay              <- (json \ "timeToPay").validateOpt[Seq[TimeToPay]](Reads.seq[TimeToPay](TimeToPay.format))
+      timeToPay              <- (json \ "timeToPay").validateOpt[Seq[TimeToPay]](using Reads.seq[TimeToPay](using TimeToPay.format))
       principalChargeDocNumber <- (json \ "principalChargeDocNumber").validateOpt[String]
       principalChargeSubTr   <- (json \ "principalChargeSubTr").validateOpt[String]
     } yield LPPDetailsMetadata(

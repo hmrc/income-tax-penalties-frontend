@@ -101,7 +101,7 @@ class SummaryCardLPPSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSu
                   "a penalty appeal is in progress" should {
 
                     "generate a Summary Card with only calculation link" in {
-                      if (!isBreathingSpace) (timeMachine.getCurrentDate _).expects().returning(LocalDate.of(2021, 6, 1)).atLeastOnce()
+                      if (!isBreathingSpace) (() => timeMachine.getCurrentDate()).expects().returning(LocalDate.of(2021, 6, 1)).atLeastOnce()
 
                       val penalty = sampleLPP1AppealUnpaid(AppealStatusEnum.Under_Appeal, AppealLevelEnum.FirstStageAppeal)
                       val amount = CurrencyFormatter.parseBigDecimalTo2DecimalPlaces(penalty.penaltyAmountPosted)

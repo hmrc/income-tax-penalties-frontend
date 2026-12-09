@@ -21,7 +21,7 @@ import uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.auth.models.CurrentUse
 import uk.gov.hmrc.incometaxpenaltiesfrontend.models.compliance.ObligationDetail
 
 case class UserComplianceInfoAuditModel(isMTDMandated: Boolean,
-                                        complianceData: Seq[ObligationDetail])(implicit user: CurrentUserRequest[_]) extends AuditModel {
+                                        complianceData: Seq[ObligationDetail])(implicit user: CurrentUserRequest[?]) extends AuditModel {
 
   override val auditType: String = "UserComplianceInfo"
   override val detail: JsValue = user.auditJson ++ Json.obj(
@@ -29,7 +29,7 @@ case class UserComplianceInfoAuditModel(isMTDMandated: Boolean,
     "complianceWindow" -> "2 years"
   ) ++ {
     if(complianceData.nonEmpty) Json.obj(
-      "complianceData" -> Json.toJson(complianceData)(Writes.seq(ObligationDetail.auditWrites))
+      "complianceData" -> Json.toJson(complianceData)(using Writes.seq(using ObligationDetail.auditWrites))
     ) else Json.obj()
   }
 }

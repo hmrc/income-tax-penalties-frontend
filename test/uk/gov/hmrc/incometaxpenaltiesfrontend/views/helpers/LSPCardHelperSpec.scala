@@ -282,7 +282,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                 mockReceivedDateSummaryRow(penalty1)(testReceivedDateRow)
                 mockAppealStatusSummaryRow(penalty1.appealStatus, penalty1.appealLevel, penalty1.previousRejection)(Some(testAppealStatusRow))
                 if (isBreathingSpace) mockBreathingSpaceStatusRow()(testBreathingSpaceRow)
-                (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 6)).anyNumberOfTimes()
+                (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 6)).anyNumberOfTimes()
 
 
                 lspSummaryListRowHelper.createLateSubmissionPenaltyCards(Seq(sampleLateSubmissionPenaltyCharge), 1, 1, isBreathingSpace) shouldBe
@@ -322,7 +322,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                   mockReceivedDateSummaryRow(penalty)(testReceivedDateRow)
                   if (isBreathingSpace) mockBreathingSpaceStatusRow()(testBreathingSpaceRow) else ()
                   mockAppealStatusSummaryRow(penalty.appealStatus, penalty.appealLevel, penalty1.previousRejection)(Some(testAppealStatusRow))
-                  (tm.getCurrentDate _).expects().returning(LocalDate.of(2021, 3, 6)).anyNumberOfTimes()
+                  (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 6)).anyNumberOfTimes()
                 }
 
                 lspSummaryListRowHelper.createLateSubmissionPenaltyCards(
@@ -521,7 +521,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
           "Status Tag" should {
             "become 'Overdue' when chargeDueDate is before today" in {
               implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
-              (tm.getCurrentDate _).expects().returning(LocalDate.of(2025, 8, 11))
+              (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2025, 8, 11))
 
               val penalty = sampleLateSubmissionPenaltyCharge.copy(
                 penaltyOrder = Some("1"),
@@ -541,13 +541,13 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                 threshold = 1,
                 activePoints = 1,
                 isBreathingSpace = false
-              )(messages)
+              )(using messages)
 
               cards.head.status shouldBe Tag(Text(messages("status.overdue")), "govuk-tag--red")
             }
             "become 'due' when chargeDueDate is after today" in {
               implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
-              (tm.getCurrentDate _).expects().returning(LocalDate.of(2025, 8, 11))
+              (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2025, 8, 11))
 
               val penalty = sampleLateSubmissionPenaltyCharge.copy(
                 penaltyOrder = Some("1"),
@@ -567,7 +567,7 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
                 threshold = 1,
                 activePoints = 1,
                 isBreathingSpace = false
-              )(messages)
+              )(using messages)
 
               cards.head.status shouldBe Tag(Text(messages("status.due")), "govuk-tag--yellow")
             }

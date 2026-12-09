@@ -52,7 +52,7 @@ class FeatureSwitchFrontendControllerISpec extends AnyWordSpec with Matchers wit
     featureSwitchView = mockView,
     mcc = mcc
 
-  )(ec, appConfig)
+  )(using ec, appConfig)
 
 
   "setTimeMachineDate" should {
@@ -78,7 +78,7 @@ class FeatureSwitchFrontendControllerISpec extends AnyWordSpec with Matchers wit
       val result: Future[Result] = this.controller.setTimeMachineDate(None)(FakeRequest())
       status(result) shouldBe OK
       contentAsString(result) shouldBe s"Time machine set to: ${LocalDate.now().toString}"
-      this.controller.getFeatureDate(appConfig) shouldBe LocalDate.now()
+      this.controller.getFeatureDate(using appConfig) shouldBe LocalDate.now()
 
     }
   }
