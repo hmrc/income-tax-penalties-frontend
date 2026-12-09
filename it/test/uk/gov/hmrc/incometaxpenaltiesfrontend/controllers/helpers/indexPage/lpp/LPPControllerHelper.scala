@@ -21,7 +21,7 @@ import uk.gov.hmrc.incometaxpenaltiesfrontend.controllers.helpers.ControllerISpe
 import uk.gov.hmrc.incometaxpenaltiesfrontend.penaltyDetails.users.UserDetailsData
 import uk.gov.hmrc.incometaxpenaltiesfrontend.penaltyDetails.users.lpp.*
 
-import scala.annotation.unused
+
 
 trait LPPControllerHelper extends ControllerISpecHelper {
 
@@ -122,7 +122,7 @@ trait LPPControllerHelper extends ControllerISpecHelper {
     }
   }
 
-  def validateNoLSPPenalties(document: Document, @unused isAgent: Boolean = false): Unit = {
+  def validateNoLSPPenalties(document: Document): Unit = {
     val lspTabContent = getLSPTabContent(document)
     lspTabContent.getElementById("lspHeading").text() shouldBe "Late submission penalties"
     val expectedLSPContent = "You do not have any active late submission penalties."
