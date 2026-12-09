@@ -62,7 +62,7 @@ class PenaltyDataActionSpec extends AnyWordSpec with should.Matchers with GuiceO
             res.penaltyDetails shouldBe samplePenaltyDetailsModel
           }
         ))
-        status(result) `shouldBe` OK
+        status(result) shouldBe OK
         contentAsString(result) shouldBe "ALL GOOD"
       }
     }

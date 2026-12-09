@@ -125,7 +125,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
           verify(mockAuditService, times(1)).audit(any())(using any[HeaderCarrier]())
         }
 
@@ -142,7 +142,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
         }
 
         "the mandation status session key is absent (defaults to not mandated)" in {
@@ -157,7 +157,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           when(mockTimelineBuilder.buildTimeline(any())(using any()))
             .thenReturn(Seq.empty)
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
         }
 
         "audit an empty obligations sequence when no compliance data is returned" in {
@@ -173,7 +173,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
             .thenReturn(Seq.empty)
 
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = false)(request)
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
           verify(mockAuditService).audit(org.mockito.ArgumentMatchers.argThat[UserComplianceInfoAuditModel] { model =>
             model.complianceData.isEmpty
           })(using any[HeaderCarrier]())
@@ -225,7 +225,7 @@ class ComplianceTimelineControllerSpec extends AnyWordSpec with should.Matchers 
           when(mockTimelineBuilder.buildTimeline(any())(using any()))
             .thenReturn(Seq.empty)
           val result: Future[Result] = controller().complianceTimelinePage(isAgent = true)(request)
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
         }
       }
     }

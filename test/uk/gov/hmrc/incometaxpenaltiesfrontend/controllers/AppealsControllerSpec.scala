@@ -76,8 +76,8 @@ class AppealsControllerSpec extends AnyWordSpec with should.Matchers with GuiceO
         isLPP2 = true,
         is2ndStageAppeal = false
       )(FakeRequest())
-      status(result) `shouldBe` SEE_OTHER
-      redirectLocation(result) `shouldBe` Some(s"${appConfig.incomeTaxPenaltiesAppealsBaseUrl}/initialise-appeal?penaltyId=1234&isAgent=false&isLPP=true&isAdditional=true&is2ndStageAppeal=false")
+      status(result) shouldBe SEE_OTHER
+      redirectLocation(result) shouldBe Some(s"${appConfig.incomeTaxPenaltiesAppealsBaseUrl}/initialise-appeal?penaltyId=1234&isAgent=false&isLPP=true&isAdditional=true&is2ndStageAppeal=false")
     }
   }
 }

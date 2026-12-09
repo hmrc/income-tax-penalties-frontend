@@ -68,7 +68,7 @@ class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers 
               res shouldBe authorisedAndEnrolledAgent
             }
           ))
-          status(result) `shouldBe` OK
+          status(result) shouldBe OK
           contentAsString(result) shouldBe "ALL GOOD"
         }
       }
@@ -80,7 +80,7 @@ class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers 
           mockAudit(SecondaryAgentAccessDeniedAuditModel(authorisedAndEnrolledAgent))
 
           val result = testAction.invokeBlock(authorisedAndEnrolledAgent, block)
-          status(result) `shouldBe` SEE_OTHER
+          status(result) shouldBe SEE_OTHER
           redirectLocation(result).get should include("/unauthorised")
         }
       }
@@ -102,7 +102,7 @@ class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers 
         mockAuthenticatedNoActiveSession()
 
         val result = testAction.invokeBlock(authorisedAndEnrolledAgent, block)
-        status(result) `shouldBe` SEE_OTHER
+        status(result) shouldBe SEE_OTHER
         redirectLocation(result) shouldBe Some("http://localhost:9949/auth-login-stub/gg-sign-in")
       }
     }
@@ -113,7 +113,7 @@ class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers 
         mockAuthenticatedBearerTokenExpired()
 
         val result = testAction.invokeBlock(authorisedAndEnrolledAgent, block)
-        status(result) `shouldBe` SEE_OTHER
+        status(result) shouldBe SEE_OTHER
         redirectLocation(result).get should include("/agent-timed-out")
       }
     }
@@ -125,7 +125,7 @@ class AuthoriseAndRetrieveMTDAgentSpec extends AnyWordSpec with should.Matchers 
         mockAuthenticatedFailure()
 
         val result = testAction.invokeBlock(authorisedAndEnrolledAgent, block)
-        status(result) `shouldBe` SEE_OTHER
+        status(result) shouldBe SEE_OTHER
         redirectLocation(result) shouldBe Some("http://localhost:9949/auth-login-stub/gg-sign-in")
       }
     }

@@ -48,24 +48,24 @@ class UnauthorisedErrorControllerSpec extends AnyWordSpec with Matchers with Moc
   "UnauthorisedErrorController" should {
     "return 200 OK with an HTML body for an individual" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) `shouldBe` OK
-      contentType(result) `shouldBe` Some("text/html")
-      contentAsString(result) `shouldBe` "unauthorised-error"
+      status(result) shouldBe OK
+      contentType(result) shouldBe Some("text/html")
+      contentAsString(result) shouldBe "unauthorised-error"
     }
     "render the view when isAgent is false for an individual" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) `shouldBe` OK
+      status(result) shouldBe OK
       verify(mockView, times(1)).apply(meq(false))(using any(), any(), any())
     }
     "render the view when isAgent is true for an agent" in {
       val result = controller.onPageLoad(isAgent = true)(FakeRequest())
-      status(result) `shouldBe` OK
+      status(result) shouldBe OK
       verify(mockView, times(1)).apply(meq(true))(using any(), any(), any())
     }
     "be reachable without authentication" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) `shouldBe` OK
-      redirectLocation(result) `shouldBe` None
+      status(result) shouldBe OK
+      redirectLocation(result) shouldBe None
     }
 
   }

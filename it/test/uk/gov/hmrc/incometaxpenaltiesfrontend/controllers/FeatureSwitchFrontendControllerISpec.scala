@@ -68,7 +68,7 @@ class FeatureSwitchFrontendControllerISpec extends AnyWordSpec with Matchers wit
       val timeMachineDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
 
       val result: Future[Result] = this.controller.setTimeMachineDate(Some("01-01-2022"))(FakeRequest())
-      status(result) `shouldBe` OK
+      status(result) shouldBe OK
       contentAsString(result) shouldBe s"Time machine set to: ${LocalDate.parse("01-01-2022" , timeMachineDateFormatter)}"
 
       sys.props.get("TIME_MACHINE_NOW").map(dateString => LocalDate.parse(dateString, timeMachineDateFormatter)) shouldBe Some(LocalDate.of(2022, 1, 1))
@@ -76,7 +76,7 @@ class FeatureSwitchFrontendControllerISpec extends AnyWordSpec with Matchers wit
 
     s"return $OK (OK) and the systems current date when no date is provided" in {
       val result: Future[Result] = this.controller.setTimeMachineDate(None)(FakeRequest())
-      status(result) `shouldBe` OK
+      status(result) shouldBe OK
       contentAsString(result) shouldBe s"Time machine set to: ${LocalDate.now().toString}"
       this.controller.getFeatureDate(using appConfig) shouldBe LocalDate.now()
 

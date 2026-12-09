@@ -51,22 +51,22 @@ class SessionExpiredControllerSpec extends AnyWordSpec with Matchers with Mockit
   "SessionExpiredController" should {
     "return 200 OK with an HTML body for an individual" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) `shouldBe` OK
-      contentType(result) `shouldBe` Some("text/html")
-      contentAsString(result) `shouldBe` "Session-expired"
+      status(result) shouldBe OK
+      contentType(result) shouldBe Some("text/html")
+      contentAsString(result) shouldBe "Session-expired"
     }
     "render the view with isAgent is false for an individual" in {
-      status(controller.onPageLoad(isAgent = false)(FakeRequest())) `shouldBe` OK
+      status(controller.onPageLoad(isAgent = false)(FakeRequest())) shouldBe OK
       verify(mockView, times(1)).apply(meq(false))(using any(), any(), any())
     }
     "render the view with isAgent is true for an agent" in {
-      status(controller.onPageLoad(isAgent = true)(FakeRequest())) `shouldBe` OK
+      status(controller.onPageLoad(isAgent = true)(FakeRequest())) shouldBe OK
       verify(mockView, times(1)).apply(meq(true))(using any(), any(), any())
     }
     "not required authentication" in {
       val result = controller.onPageLoad(isAgent = false)(FakeRequest())
-      status(result) `shouldBe` OK
-      redirectLocation(result) `shouldBe` None
+      status(result) shouldBe OK
+      redirectLocation(result) shouldBe None
     }
 
   }
