@@ -34,7 +34,7 @@ object AB411145A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 January 2028 to 5 April 2028")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2028 to 5 April 2029")
     validateSummary(cardRows.get(2), "Update due", "7 May 2028")
     validateSummary(cardRows.get(3), "Update submitted", "1 June 2028")
     validateSummary(cardRows.get(4), "Appeal status", "Appeal successful")
@@ -46,7 +46,7 @@ object AB411145A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 October 2027 to 5 January 2028")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 February 2028")
     validateSummary(cardRows.get(3), "Update submitted", "1 March 2028")
     validateSummary(cardRows.get(4), "Appeal status", "Appeal successful")
@@ -69,7 +69,7 @@ object AB411145A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 July 2027 to 5 October 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 November 2027")
     validateSummary(cardRows.get(3), "Update submitted", "1 December 2027")
     validateSummary(cardRows.get(4), "Point due to expire", "7 December 2029")
@@ -82,7 +82,7 @@ object AB411145A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 July 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 August 2027")
     validateSummary(cardRows.get(3), "Update submitted", "1 September 2027")
     validateSummary(cardRows.get(4), "Point due to expire", "7 September 2029")
@@ -95,7 +95,7 @@ object AB411145A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 January 2027 to 5 April 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 May 2027")
     validateSummary(cardRows.get(3), "Update submitted", "1 June 2027")
     validateSummary(cardRows.get(4), "Point due to expire", "7 June 2029")

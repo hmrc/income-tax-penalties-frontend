@@ -49,7 +49,7 @@ object AB511140A extends UserDetailsData {
     cardRows.size() shouldBe 6
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
     validateSummary(cardRows.get(1), "Pay penalty by", "22 December 2027")
-    validateSummary(cardRows.get(2), "Update period", "6 July 2027 to 5 October 2027")
+    validateSummary(cardRows.get(2), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(3), "Update due", "7 November 2027")
     validateSummary(cardRows.get(4), "Update submitted", "1 December 2027")
     validateSummary(cardRows.get(5), "Appeal status", "Appeal in progress")
@@ -61,7 +61,7 @@ object AB511140A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 5
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 July 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 August 2027")
     validateSummary(cardRows.get(3), "Update submitted", "Not yet received")
     validateSummary(cardRows.get(4), "Appeal status", "Decision upheld")
@@ -73,7 +73,7 @@ object AB511140A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 January 2027 to 5 April 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2027 to 5 April 2028")
     validateSummary(cardRows.get(2), "Update due", "7 May 2027")
     validateSummary(cardRows.get(3), "Update submitted", "1 June 2027")
     validateAppealLink(card.getElementsByClass("govuk-link").first(), isLSP = true)
@@ -85,7 +85,7 @@ object AB511140A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 October 2026 to 5 January 2027")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2026 to 5 April 2027")
     validateSummary(cardRows.get(2), "Update due", "7 February 2027")
     validateSummary(cardRows.get(3), "Update submitted", "1 March 2027")
     validateAppealLink(card.getElementsByClass("govuk-link").first(), isLSP = true)

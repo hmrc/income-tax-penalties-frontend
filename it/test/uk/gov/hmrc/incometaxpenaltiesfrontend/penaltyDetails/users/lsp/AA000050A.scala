@@ -34,7 +34,7 @@ object AA000050A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 July 2026 to 5 October 2026")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2026 to 5 April 2027")
     validateSummary(cardRows.get(2), "Update due", "7 November 2026")
     validateSummary(cardRows.get(3), "Update submitted", "1 December 2026")
   }
@@ -45,7 +45,7 @@ object AA000050A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 April 2026 to 5 July 2026")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2026 to 5 April 2027")
     validateSummary(cardRows.get(2), "Update due", "7 August 2026")
     validateSummary(cardRows.get(3), "Update submitted", "1 September 2026")
   }
@@ -56,7 +56,7 @@ object AA000050A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 January 2026 to 5 April 2026")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2026 to 5 April 2027")
     validateSummary(cardRows.get(2), "Update due", "7 May 2026")
     validateSummary(cardRows.get(3), "Update submitted", "1 June 2026")
   }
@@ -67,7 +67,7 @@ object AA000050A extends UserDetailsData {
     val cardRows = getCardsRows(card)
     cardRows.size() shouldBe 4
     validateSummary(cardRows.get(0), "Missing or late income sources", "JB Painting and Decorating UK property rental income")
-    validateSummary(cardRows.get(1), "Update period", "6 October 2025 to 5 January 2026")
+    validateSummary(cardRows.get(1), "Update period", "6 April 2025 to 5 April 2026")
     validateSummary(cardRows.get(2), "Update due", "7 February 2026")
     validateSummary(cardRows.get(3), "Update submitted", "1 March 2026")
   }
