@@ -572,6 +572,94 @@ class LSPCardHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSui
               cards.head.status shouldBe Tag(Text(messages("status.due")), "govuk-tag--yellow")
             }
           }
+
+          "Informal Standover (Collection Paused) Row" should {
+
+            "be included in a Point (non-Financial) card when lspInformalStandover is true, independently of threshold or Breathing Space" in {
+              implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
+
+              val penalty1 = sampleLateSubmissionPointWithInformalStandover.copy(penaltyOrder = Some("1"))
+
+              mockMissingOrLateIncomeSourcesSummaryRow(penalty1)(None)
+              mockTaxPeriodSummaryRow(penalty1)(Some(testTaxPeriodRow))
+              mockTaxYearSummaryRow(penalty1)(Some(testTaxYearRow))
+              mockDueDateSummaryRow(penalty1)(Some(testDueDateRow))
+              mockReceivedDateSummaryRow(penalty1)(testReceivedDateRow)
+              mockPointExpiryDate(penalty1)(testPointExpiryRow)
+              mockAppealStatusSummaryRow(penalty1.appealStatus, penalty1.appealLevel, penalty1.previousRejection)(None)
+              mockInformalStandoverStatusRow()(testInformalStandoverRow)
+
+              val cards = lspSummaryListRowHelper.createLateSubmissionPenaltyCards(
+                Seq(sampleLateSubmissionPointWithInformalStandover), 2, 1, false
+              )(using messages)
+
+              cards.head.cardRows should contain(testInformalStandoverRow)
+            }
+
+            "NOT be included in a Point (non-Financial) card when lspInformalStandover is false" in {
+              implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
+
+              val penalty1 = sampleLateSubmissionPoint.copy(penaltyOrder = Some("1"))
+
+              mockMissingOrLateIncomeSourcesSummaryRow(penalty1)(None)
+              mockTaxPeriodSummaryRow(penalty1)(Some(testTaxPeriodRow))
+              mockTaxYearSummaryRow(penalty1)(Some(testTaxYearRow))
+              mockDueDateSummaryRow(penalty1)(Some(testDueDateRow))
+              mockReceivedDateSummaryRow(penalty1)(testReceivedDateRow)
+              mockPointExpiryDate(penalty1)(testPointExpiryRow)
+              mockAppealStatusSummaryRow(penalty1.appealStatus, penalty1.appealLevel, penalty1.previousRejection)(None)
+
+              val cards = lspSummaryListRowHelper.createLateSubmissionPenaltyCards(
+                Seq(sampleLateSubmissionPoint), 2, 1, false
+              )(using messages)
+
+              cards.head.cardRows should not contain testInformalStandoverRow
+            }
+
+            "be included in a Financial Penalty card when lspInformalStandover is true" in {
+              implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
+
+              val penalty1 = sampleLateSubmissionPenaltyCharge.copy(penaltyOrder = Some("1"), lspInformalStandover = Some(true))
+
+              mockMissingOrLateIncomeSourcesSummaryRow(penalty1)(None)
+              mockPayPenaltyByRow(penalty1, 1)(None)
+              mockTaxPeriodSummaryRow(penalty1)(Some(testTaxPeriodRow))
+              mockTaxYearSummaryRow(penalty1)(Some(testTaxYearRow))
+              mockDueDateSummaryRow(penalty1)(Some(testDueDateRow))
+              mockReceivedDateSummaryRow(penalty1)(testReceivedDateRow)
+              mockAppealStatusSummaryRow(penalty1.appealStatus, penalty1.appealLevel, penalty1.previousRejection)(None)
+              mockInformalStandoverStatusRow()(testInformalStandoverRow)
+              (() => tm.getCurrentDate()).expects().returning(LocalDate.of(2021, 3, 6)).anyNumberOfTimes()
+
+              val cards = lspSummaryListRowHelper.createLateSubmissionPenaltyCards(
+                Seq(penalty1), 1, 1, isBreathingSpace = false
+              )(using messages)
+
+              cards.head.cardRows should contain(testInformalStandoverRow)
+            }
+
+            "generate the purple Paused tag alongside the Collection Paused row, independently of Breathing Space" in {
+              implicit val messages: Messages = messagesApi.preferred(Seq(Lang("en")))
+
+              val penalty1 = sampleLateSubmissionPointWithInformalStandover.copy(penaltyOrder = Some("1"))
+
+              mockMissingOrLateIncomeSourcesSummaryRow(penalty1)(None)
+              mockTaxPeriodSummaryRow(penalty1)(Some(testTaxPeriodRow))
+              mockTaxYearSummaryRow(penalty1)(Some(testTaxYearRow))
+              mockDueDateSummaryRow(penalty1)(Some(testDueDateRow))
+              mockReceivedDateSummaryRow(penalty1)(testReceivedDateRow)
+              mockPointExpiryDate(penalty1)(testPointExpiryRow)
+              mockAppealStatusSummaryRow(penalty1.appealStatus, penalty1.appealLevel, penalty1.previousRejection)(None)
+              mockInformalStandoverStatusRow()(testInformalStandoverRow)
+
+              val cards = lspSummaryListRowHelper.createLateSubmissionPenaltyCards(
+                Seq(sampleLateSubmissionPointWithInformalStandover), 2, 1, false
+              )(using messages)
+
+              cards.head.cardRows should contain(testInformalStandoverRow)
+              cards.head.status shouldBe Tag(Text(messages("status.breathing.space")), "govuk-tag--purple")
+            }
+          }
         }
       }
     }

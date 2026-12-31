@@ -38,6 +38,7 @@ trait MockLSPSummaryListRowHelper extends MockFactory {
   val testAppealStatusRow: SummaryListRow = SummaryListRow(Key(Text("appealStatus")), Value(Text("status")))
   val testPayPenaltyByRow: SummaryListRow = SummaryListRow(Key(Text("payPenaltyBy")), Value(Text("1/4/2028")))
   val testBreathingSpaceRow: SummaryListRow = SummaryListRow(Key(Text("breathingSpace")), Value(Text("status")))
+  val testInformalStandoverRow: SummaryListRow = SummaryListRow(Key(Text("informalStandover")), Value(Text("status")))
 
   lazy val mockLSPSummaryListRowHelper: LSPSummaryListRowHelper = mock[LSPSummaryListRowHelper]
 
@@ -87,6 +88,11 @@ trait MockLSPSummaryListRowHelper extends MockFactory {
 
   def mockBreathingSpaceStatusRow()(value: SummaryListRow): CallHandler[SummaryListRow] =
     (mockLSPSummaryListRowHelper.breathingSpaceStatusRow()(using _: Messages))
+      .expects(*)
+      .returning(value)
+
+  def mockInformalStandoverStatusRow()(value: SummaryListRow): CallHandler[SummaryListRow] =
+    (mockLSPSummaryListRowHelper.informalStandoverStatusRow()(using _: Messages))
       .expects(*)
       .returning(value)
 

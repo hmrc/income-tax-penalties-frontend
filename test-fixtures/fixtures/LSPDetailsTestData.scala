@@ -179,4 +179,8 @@ trait LSPDetailsTestData {
       )
     )
   )
+
+  val sampleLateSubmissionPointWithInformalStandover: LSPDetails = sampleLateSubmissionPoint.copy(
+    lspInformalStandover = Some(true)
+  )
 }

@@ -39,11 +39,15 @@ trait TagHelper {
           case _ => Tag(Text(messages("status.expired")))
         }
       case _ if isBreathingSpace && isLsp4OrAdditional(penalty, threshold) => Tag(Text(messages("status.breathing.space")), "govuk-tag--purple")
+      case _ if isLspInformalStandover(penalty) => Tag(Text(messages("lsp.informalStandover.tag.paused")), "govuk-tag--purple")
       case LSPPenaltyStatusEnum.Active if penalty.originalAmount > BigDecimal(0) =>
         showPaidDueOverdueTag(penalty.outstandingAmount, penalty.chargeDueDate)
       case _ =>
         Tag(Text(messages("status.active")))
     }
+
+  def isLspInformalStandover(penalty: LSPDetails): Boolean =
+    !penalty.appealStatus.contains(AppealStatusEnum.Unappealable) && penalty.lspInformalStandover.contains(true)
 
   def isLsp4OrAdditional(penalty: LSPDetails, threshold: Int): Boolean = {
     val isLps4AndMore = penalty.penaltyOrder.forall(_.toInt >= threshold)

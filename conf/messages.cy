@@ -362,6 +362,11 @@ agentErrorView.p1 = Mae’r cleient hwn wedi awdurdodi’ch sefydliad. Nid yw’
 agentErrorView.p2 = Gofynnwch i’ch tîm pwy sy’n rheoli grwpiau mynediad. Fe fydd  yn rhywun sydd â mynediad gweinyddol i’ch cyfrif gwasanaethau asiant.
 agentErrorView.link = Ewch i gyfrif gwasanaethau asiant
 
+# LSP Informal Standover
+lsp.informalStandover.status = Status details (Welsh)
+lsp.informalStandover.paused = Collection paused (Welsh)
+lsp.informalStandover.tag.paused = Wedi’i oedi
+
 # Breathing Space
 breathingSpace.status = Statws
 breathingSpace.paused = Wedi’i oedi oherwydd cyfnod ‘amser i gael eich gwynt atoch’ (Breathing Space)

@@ -118,4 +118,10 @@ class LSPSummaryListRowHelper extends SummaryListRowHelper with DateFormatter {
       messages("breathingSpace.status"),
       Html(messages("breathingSpace.paused"))
     )
+
+  def informalStandoverStatusRow()(implicit messages: Messages): SummaryListRow =
+    summaryListRow(
+      messages("lsp.informalStandover.status"),
+      Html(messages("lsp.informalStandover.paused"))
+    )
 }

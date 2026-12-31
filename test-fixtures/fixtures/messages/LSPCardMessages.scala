@@ -42,6 +42,8 @@ object LSPCardMessages {
     val expiryReasonKey = "Removed reason"
     val payPenaltyBy = "Pay penalty by"
     val breathingSpace = "Paused"
+    val informalStandoverStatus = "Status details"
+    val informalStandoverPaused = "Collection paused"
     val missingOrLateIncomeSources = "Missing or late income sources"
     val lateUpdate = "Late update"
 
@@ -80,6 +82,8 @@ object LSPCardMessages {
     override val expiryReasonKey = "Rheswm wedi’i ddileu"
     override val payPenaltyBy = "Talu cosb erbyn"
     override val breathingSpace = "Wedi’i oedi"
+    override val informalStandoverStatus = "Status details (Welsh)"
+    override val informalStandoverPaused = "Collection paused (Welsh)"
     override val missingOrLateIncomeSources = "Ffynonellau incwm sy’n hwyr neu ar goll"
     override val lateUpdate = "Diweddariad hwyr"
 

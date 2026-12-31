@@ -64,6 +64,54 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
                 }
               }
 
+              "lspInformalStandover is 'true' and appeal status is not Unappealable ('99')" should {
+
+                "generate a Paused (purple) tag model, independently of Breathing Space" in {
+
+                  val tag = tagHelper.getTagStatus(sampleLateSubmissionPointWithInformalStandover, false, 2)
+
+                  tag.classes shouldBe "govuk-tag--purple"
+                  tag.content shouldBe Text(messagesForLanguage.breathingSpace)
+                }
+
+                "generate a Paused (purple) tag model even when Breathing Space is also active" in {
+
+                  val tag = tagHelper.getTagStatus(sampleLateSubmissionPointWithInformalStandover, true, 2)
+
+                  tag.classes shouldBe "govuk-tag--purple"
+                  tag.content shouldBe Text(messagesForLanguage.breathingSpace)
+                }
+              }
+
+              "lspInformalStandover is 'true' but the appeal status is Unappealable ('99')" should {
+
+                "NOT generate a Paused (purple) tag model" in {
+
+                  val tag = tagHelper.getTagStatus(sampleLateSubmissionPointWithInformalStandover.copy(
+                    appealInformation = Some(Seq(
+                      AppealInformationType(
+                        appealStatus = Some(AppealStatusEnum.Unappealable),
+                        appealLevel = Some(AppealLevelEnum.FirstStageAppeal)
+                      )
+                    ))
+                  ), false, 2)
+
+                  tag.classes should not be "govuk-tag--purple"
+                  tag.content shouldBe Text(messagesForLanguage.active)
+                }
+              }
+
+              "lspInformalStandover is 'false'" should {
+
+                "NOT generate a Paused (purple) tag model" in {
+
+                  val tag = tagHelper.getTagStatus(sampleLateSubmissionPoint.copy(lspInformalStandover = Some(false)), false, 2)
+
+                  tag.classes should not be "govuk-tag--purple"
+                  tag.content shouldBe Text(messagesForLanguage.active)
+                }
+              }
+
               "status is 'Inactive'" when {
 
                 "the appeal status is 'Upheld'" should {
@@ -281,6 +329,54 @@ class TagHelperSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite
               }
             }
           }
+        }
+      }
+    }
+
+    "calling .isLspInformalStandover()" should {
+
+      "return true" when {
+
+        "lspInformalStandover is 'true' and the appeal status is not Unappealable ('99')" in {
+
+          tagHelper.isLspInformalStandover(sampleLateSubmissionPointWithInformalStandover) shouldBe true
+        }
+
+        "lspInformalStandover is 'true' and there is no appeal status" in {
+
+          tagHelper.isLspInformalStandover(sampleLateSubmissionPoint.copy(
+            lspInformalStandover = Some(true),
+            appealInformation = None
+          )) shouldBe true
+        }
+      }
+
+      "return false" when {
+
+        "lspInformalStandover is 'false'" in {
+
+          tagHelper.isLspInformalStandover(sampleLateSubmissionPoint.copy(
+            lspInformalStandover = Some(false)
+          )) shouldBe false
+        }
+
+        "lspInformalStandover is not defined" in {
+
+          tagHelper.isLspInformalStandover(sampleLateSubmissionPoint.copy(
+            lspInformalStandover = None
+          )) shouldBe false
+        }
+
+        "lspInformalStandover is 'true' but the appeal status is Unappealable ('99')" in {
+
+          tagHelper.isLspInformalStandover(sampleLateSubmissionPointWithInformalStandover.copy(
+            appealInformation = Some(Seq(
+              AppealInformationType(
+                appealStatus = Some(AppealStatusEnum.Unappealable),
+                appealLevel = Some(AppealLevelEnum.FirstStageAppeal)
+              )
+            ))
+          )) shouldBe false
         }
       }
     }
