@@ -82,7 +82,8 @@ class LSPCardHelper @Inject()(summaryRow: LSPSummaryListRowHelper)(implicit time
         value = Html(dateToString(p.penaltyCreationDate))
       )
     ) ++
-      (if (!thresholdMet) Seq(summaryRow.pointExpiryDate(p)) else Nil)
+      (if (!thresholdMet) Seq(summaryRow.pointExpiryDate(p)) else Nil) ++
+      (if (isLspInformalStandover(p)) Seq(summaryRow.informalStandoverStatusRow()) else Nil)
 
     buildLSPSummaryCard(
       cardTitle            = cardTitle,
@@ -131,7 +132,8 @@ class LSPCardHelper @Inject()(summaryRow: LSPSummaryListRowHelper)(implicit time
         Some(summaryRow.receivedDateSummaryRow(penalty)),
         summaryRow.appealStatusRow(penalty.appealStatus, penalty.appealLevel, penalty.previousRejection)
       ).flatten ++
-        (if (isBreathingSpace) Some(summaryRow.breathingSpaceStatusRow()) else None),
+        (if (isBreathingSpace) Some(summaryRow.breathingSpaceStatusRow()) else None) ++
+        (if (isLspInformalStandover(penalty)) Some(summaryRow.informalStandoverStatusRow()) else None),
       penalty = penalty,
       isBreathingSpace = isBreathingSpace,
       threshold = threshold
@@ -173,7 +175,8 @@ class LSPCardHelper @Inject()(summaryRow: LSPSummaryListRowHelper)(implicit time
         else Option.when(!thresholdMet && !penalty.appealStatus.contains(AppealStatusEnum.Upheld)) {
           summaryRow.pointExpiryDate(penalty)
         },
-          summaryRow.appealStatusRow(penalty.appealStatus, penalty.appealLevel, penalty.previousRejection)
+          summaryRow.appealStatusRow(penalty.appealStatus, penalty.appealLevel, penalty.previousRejection),
+        Option.when(isLspInformalStandover(penalty)) { summaryRow.informalStandoverStatusRow() }
       ).flatten,
       penalty = penalty,
       isBreathingSpace = isBreathingSpace,

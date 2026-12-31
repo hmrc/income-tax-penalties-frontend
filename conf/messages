@@ -362,6 +362,11 @@ agentErrorView.p1 = This client has authorised your organisation. Your team has 
 agentErrorView.p2 = Ask your team who manages access groups. It will be someone with administrative access to your agent services account.
 agentErrorView.link = Go to agent services account
 
+# LSP Informal Standover
+lsp.informalStandover.status = Status details
+lsp.informalStandover.paused = Collection paused
+lsp.informalStandover.tag.paused = Paused
+
 # Breathing Space
 breathingSpace.status = Status
 breathingSpace.paused = Paused due to Breathing Space

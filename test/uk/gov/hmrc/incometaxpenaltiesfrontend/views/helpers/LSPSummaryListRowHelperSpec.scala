@@ -236,6 +236,18 @@ class LSPSummaryListRowHelperSpec extends AnyWordSpec with Matchers with GuiceOn
               )
           }
         }
+
+        "calling .informalStandoverStatusRow()" should {
+
+          "construct a SummaryListRow model with expected messages" in {
+
+            lspSummaryListRowHelper.informalStandoverStatusRow() shouldBe
+              summaryListRow(
+                messagesForLanguage.informalStandoverStatus,
+                Html(messagesForLanguage.informalStandoverPaused)
+              )
+          }
+        }
       }
     }
   }

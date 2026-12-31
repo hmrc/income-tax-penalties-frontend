@@ -37,7 +37,8 @@ case class LSPDetails(penaltyNumber: String,
                       chargeOutstandingAmount: Option[BigDecimal],
                       chargeAmount: Option[BigDecimal],
                       triggeringProcess: Option[String],
-                      chargeReference: Option[String]) {
+                      chargeReference: Option[String],
+                      lspInformalStandover: Option[Boolean] = None) {
 
   private val AppealInfoWithHighestAppealLevel: Option[AppealInformationType] = appealInformation.flatMap(_.maxByOption(_.appealLevel.map(_.id).getOrElse(-1)))
   val appealLevel: Option[AppealLevelEnum.Value] = AppealInfoWithHighestAppealLevel.flatMap(_.appealLevel)
