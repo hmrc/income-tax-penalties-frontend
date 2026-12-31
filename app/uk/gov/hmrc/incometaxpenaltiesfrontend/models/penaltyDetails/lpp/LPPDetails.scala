@@ -48,7 +48,7 @@ case class  LPPDetails(principalChargeReference: String,
                       principalChargeBillingTo: LocalDate,
                       principalChargeDueDate: LocalDate,
                       principalChargeLatestClearing: Option[LocalDate],
-                      vatOutstandingAmount: Option[BigDecimal],
+                      outstandingAmount: Option[BigDecimal],
                       chargeClassificationValue: Option[String],
                       metadata: LPPDetailsMetadata) extends Ordered[LPPDetails] {
 
@@ -76,13 +76,12 @@ case class  LPPDetails(principalChargeReference: String,
     case (false, true) => ".ra"
     case _ => ""
   }
-  
-  //TODO: Expect an API change to return a different name other than `vat` prefixed for the outstandingAmount
-  val incomeTaxOutstandingAmountInPence: Int = vatOutstandingAmount.map(amount => (amount * 100).toInt).getOrElse(0)
+
+  val incomeTaxOutstandingAmountInPence: Int = outstandingAmount.map(amount => (amount * 100).toInt).getOrElse(0)
 
   val isPaid: Boolean = !penaltyAmountPaid.contains(0) && penaltyAmountPaid.contains(penaltyAmountPosted)
   val isPartiallyPaid: Boolean = penaltyAmountPaid.exists(_ > 0) && penaltyAmountOutstanding.exists(_ > 0)
-  val incomeTaxIsPartiallyPaid: Boolean = principalChargeLatestClearing.isDefined && vatOutstandingAmount.exists(_ > 0)
+  val incomeTaxIsPartiallyPaid: Boolean = principalChargeLatestClearing.isDefined && outstandingAmount.exists(_ > 0)
   val incomeTaxIsPaid: Boolean = principalChargeLatestClearing.isDefined
   val is15To30Days: Boolean = lpp1HRCalculationAmt.isEmpty
 
@@ -153,7 +152,10 @@ object LPPDetails extends JsonUtils {
         principalChargeBillingTo <- (json \ "principalChargeBillingTo").validate[LocalDate]
         principalChargeDueDate <- (json \ "principalChargeDueDate").validate[LocalDate]
         principalChargeLatestClearing <- (json \ "principalChargeLatestClearing").validateOpt[LocalDate]
-        vatOutstandingAmount <- (json \ "vatOutstandingAmount").validateOpt[BigDecimal]
+        outstandingAmount <- (json \ "outstandingAmount").validateOpt[BigDecimal].flatMap {
+          case amount @ Some(_) => JsSuccess(amount)
+          case None => (json \ "vatOutstandingAmount").validateOpt[BigDecimal]
+        }
         supplement <- (json \ "supplement").validateOpt[Boolean]
         chargeClassificationValue <- (json \ "chargeClassificationValue").validateOpt[String]
         metadata <- Json.fromJson(json)(using LPPDetailsMetadata.format)
@@ -183,7 +185,7 @@ object LPPDetails extends JsonUtils {
           principalChargeBillingTo = principalChargeBillingTo,
           principalChargeDueDate = principalChargeDueDate,
           principalChargeLatestClearing = principalChargeLatestClearing,
-          vatOutstandingAmount = vatOutstandingAmount,
+          outstandingAmount = outstandingAmount,
           supplement = supplement,
           chargeClassificationValue = chargeClassificationValue,
           metadata = metadata
@@ -219,7 +221,7 @@ object LPPDetails extends JsonUtils {
         "principalChargeLatestClearing" -> o.principalChargeLatestClearing,
         "penaltyAmountAccruing" -> o.penaltyAmountAccruing,
         "principalChargeMainTr" -> o.metadata.principalChargeMainTr,
-        "vatOutstandingAmount" -> o.vatOutstandingAmount,
+        "outstandingAmount" -> o.outstandingAmount,
         "supplement" -> o.supplement,
         "chargeClassificationValue" -> o.chargeClassificationValue,
         "principalChargeDocNumber" -> o.metadata.principalChargeDocNumber,

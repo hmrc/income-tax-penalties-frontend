@@ -121,7 +121,7 @@ class LPPDetailsSpec extends AnyWordSpec with Matchers {
       principalChargeBillingTo = principleChargeBillingEndDate,
       principalChargeDueDate = principleChargeBillingDueDate,
       principalChargeLatestClearing = None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(false),
       chargeClassificationValue = None,
       metadata = lppMetadata
