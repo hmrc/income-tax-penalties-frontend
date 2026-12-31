@@ -58,7 +58,7 @@ trait LPPDetailsTestData {
     principalChargeDueDate = principleChargeBillingDueDate,
     penaltyChargeReference = Some("PEN1234567"),
     principalChargeLatestClearing = None,
-    vatOutstandingAmount = Some(BigDecimal(123.45)),
+    outstandingAmount = Some(BigDecimal(123.45)),
     supplement = Some(false),
     chargeClassificationValue = None,
     metadata = LPPDetailsMetadata(
@@ -115,7 +115,7 @@ trait LPPDetailsTestData {
     principalChargeDueDate = principleChargeBillingDueDate,
     penaltyChargeReference = Some("PEN1234567"),
     principalChargeLatestClearing = None,
-    vatOutstandingAmount = Some(BigDecimal(123.45)),
+    outstandingAmount = Some(BigDecimal(123.45)),
     supplement = Some(false),
     chargeClassificationValue = None,
     metadata = LPPDetailsMetadata(
@@ -202,7 +202,7 @@ trait LPPDetailsTestData {
     principalChargeDueDate = principleChargeBillingDueDate,
     penaltyChargeReference = None,
     principalChargeLatestClearing = None,
-    vatOutstandingAmount = Some(BigDecimal(123.45)),
+    outstandingAmount = Some(BigDecimal(123.45)),
     supplement = Some(false),
     chargeClassificationValue = None,
     metadata = LPPDetailsMetadata(

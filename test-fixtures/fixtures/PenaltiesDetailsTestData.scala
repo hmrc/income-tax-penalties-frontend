@@ -174,7 +174,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = if(firstLPPCalData.isPartiallyPaid) Some (firstLPPCalData.penaltyAmountOutstanding.getOrElse(BigDecimal(100))) else None,
+      outstandingAmount = if(firstLPPCalData.isPartiallyPaid) Some (firstLPPCalData.penaltyAmountOutstanding.getOrElse(BigDecimal(100))) else None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -226,7 +226,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(true),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -278,7 +278,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -330,7 +330,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -386,7 +386,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -443,7 +443,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -496,7 +496,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(true),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -549,7 +549,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -606,7 +606,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(
@@ -676,7 +676,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = None,
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)
@@ -706,7 +706,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234568"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(true),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)
@@ -754,7 +754,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(false),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)
@@ -784,7 +784,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = firstLPPCalData.payPenaltyBy,
       penaltyChargeReference = Some("PEN1234568"),
       principalChargeLatestClearing = if (firstLPPCalData.incomeTaxIsPaid) Some(firstLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(true),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)
@@ -832,7 +832,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234567"),
       principalChargeLatestClearing = None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(false),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)
@@ -862,7 +862,7 @@ trait PenaltiesDetailsTestData extends LSPDetailsTestData with LPPDetailsTestDat
       principalChargeDueDate = secondLPPCalData.principalChargeDueDate,
       penaltyChargeReference = Some("PEN1234568"),
       principalChargeLatestClearing = if (secondLPPCalData.incomeTaxIsPaid) Some(secondLPPCalData.payPenaltyBy) else None,
-      vatOutstandingAmount = None,
+      outstandingAmount = None,
       supplement = Some(true),
       chargeClassificationValue = None,
       metadata = LPPDetailsMetadata(principalChargeMainTr = "4700", timeToPay = None)

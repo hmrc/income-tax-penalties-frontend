@@ -77,5 +77,30 @@ class LPPDetailsSpec extends AnyWordSpec with Matchers {
       result.get.ttpProposalDate  shouldBe None
     }
   }
+
+  "LPPDetails.format reads" should {
+
+    "fall back to `vatOutstandingAmount` when `outstandingAmount` is absent" in {
+      val json = Json.parse(
+        """{
+          |  "penaltyCategory": "LPP1",
+          |  "principalChargeReference": "XQ002610233429",
+          |  "penaltyStatus": "P",
+          |  "principalChargeBillingFrom": "2024-04-06",
+          |  "principalChargeBillingTo": "2025-04-05",
+          |  "principalChargeDueDate": "2026-01-31",
+          |  "penaltyAmountPosted": 800,
+          |  "penaltyAmountAccruing": 0,
+          |  "principalChargeMainTr": "4910",
+          |  "vatOutstandingAmount": 999.99
+          |}""".stripMargin
+      )
+
+      val result = LPPDetails.format.reads(json)
+
+      result.isSuccess shouldBe true
+      result.get.outstandingAmount shouldBe Some(BigDecimal(999.99))
+    }
+  }
 }
 

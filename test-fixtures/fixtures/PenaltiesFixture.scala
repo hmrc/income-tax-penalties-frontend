@@ -63,7 +63,7 @@ trait PenaltiesFixture {
     principalChargeDueDate = principleChargeBillingDueDate,
     penaltyChargeReference = Some("PEN1234567"),
     principalChargeLatestClearing = None,
-    vatOutstandingAmount = Some(BigDecimal(123.45)),
+    outstandingAmount = Some(BigDecimal(123.45)),
     supplement = None,
     chargeClassificationValue = None,
     metadata = LPPDetailsMetadata(
@@ -208,7 +208,7 @@ trait PenaltiesFixture {
     principalChargeDueDate = LocalDate.parse("2021-03-07"),
     penaltyChargeReference = Some("1234567890"),
     principalChargeLatestClearing = Some(LocalDate.parse("2069-10-30")),
-    vatOutstandingAmount = Some(BigDecimal(123.45)),
+    outstandingAmount = Some(BigDecimal(123.45)),
     supplement = None,
     chargeClassificationValue = None,
     metadata = LPPDetailsMetadata(
@@ -728,7 +728,7 @@ trait PenaltiesFixture {
           principalChargeDueDate = LocalDate.parse("2021-03-07"),
           penaltyChargeReference = None,
           principalChargeLatestClearing = None,
-          vatOutstandingAmount = None,
+          outstandingAmount = None,
           supplement = None,
           chargeClassificationValue = None,
           metadata = LPPDetailsMetadata(

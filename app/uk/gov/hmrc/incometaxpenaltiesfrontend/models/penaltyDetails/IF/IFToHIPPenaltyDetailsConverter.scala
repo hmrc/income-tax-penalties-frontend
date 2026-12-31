@@ -183,7 +183,7 @@ object IFToHIPPenaltyDetailsConverter extends JsonUtils {
         principalChargeBillingTo = principalChargeBillingTo,
         principalChargeDueDate = principalChargeDueDate,
         principalChargeLatestClearing = principalChargeLatestClearing,
-        vatOutstandingAmount = vatOutstandingAmount,
+        outstandingAmount = vatOutstandingAmount,
         supplement = supplement,
         chargeClassificationValue = chargeClassificationValue,
         metadata = metadata
